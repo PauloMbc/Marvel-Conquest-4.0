@@ -1,0 +1,5 @@
+{
+  "campaignProgress": "{\"phase\":4,\"money\":98491,\"baseHealth\":90,\"savedAt\":1795485607524}",
+  "unlockedChampions": "[\"wanda\",\"noturno\"]",
+  "collectorInventory": "{\"tools\":[],\"items\":[{\"name\":\"Spectro do Tigre\",\"icon\":\"🐯\",\"description\":\"O espírito do tigre canaliza energia vital para champions em movimento\",\"effect\":\"Champions em movimento regeneram 1% do HP máximo por segundo. Corrente verde liga o tigre ao champion.\",\"mechanic\":\"tigerSpectro\",\"regenRate\":0.01,\"movementThreshold\":2,\"color\":\"#39FF14\",\"type\":\"item\",\"rarity\":\"rare\",\"id\":1795485603475.294}]}"
+}

@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Jogo no Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+// ⭐ SISTEMA DE PREVIEW DA HQ
+document.addEventListener('DOMContentLoaded', () => {
+    const comicThumb = document.getElementById('heroComicThumb');
+    const comicPreview = document.getElementById('heroComicPreview');
+    
+    if (comicThumb && comicPreview) {
+        comicThumb.addEventListener('load', function() {
+            const previewImg = comicPreview.querySelector('img');
+            if (previewImg) previewImg.src = this.src;
+        });
+
+        comicThumb.addEventListener('mouseenter', function() {
+            const previewImg = comicPreview.querySelector('img');
+            if (previewImg) previewImg.src = this.src;
+            comicPreview.style.opacity = '1';
+            comicPreview.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+
+        comicThumb.addEventListener('mouseleave', function() {
+            comicPreview.style.opacity = '0';
+            comicPreview.style.transform = 'translate(-50%, -50%) scale(0.8)';
+        });
+    }
+});
+
+// ⭐ SISTEMA DE PREVIEW DA HQ (Vilões)
+document.addEventListener('DOMContentLoaded', () => {
+    const comicThumb = document.getElementById('villainComicThumb');
+    const comicPreview = document.getElementById('villainComicPreview');
+    
+    if (comicThumb && comicPreview) {
+        comicThumb.addEventListener('load', function() {
+            const previewImg = comicPreview.querySelector('img');
+            if (previewImg) previewImg.src = this.src;
+        });
+
+        comicThumb.addEventListener('mouseenter', function() {
+            const previewImg = comicPreview.querySelector('img');
+            if (previewImg) previewImg.src = this.src;
+            comicPreview.style.opacity = '1';
+            comicPreview.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+
+        comicThumb.addEventListener('mouseleave', function() {
+            comicPreview.style.opacity = '0';
+            comicPreview.style.transform = 'translate(-50%, -50%) scale(0.8)';
+        });
+    }
+});
+</script>
+
+<body>
+
+    <div id="gameInfoPanel">
+        <div>Dinheiro: $<span id="dinheiro">0</span></div>
+        <div>Vida Base: <span id="vida">0</span></div>
+        <div>Fase: <span id="fase">1</span></div>
+
+        <div style="width: 100%; text-align: center;">
+            Progresso da Onda:
+            <div id="waveProgressBar"><div id="waveProgress"></div></div>
+        </div>
+    </div>
+
+<div id="canvasContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- TELA DE INÍCIO — fica dentro do canvasContainer, não cobre o painel -->
+        <div id="startScreen">
+            <div id="startTutorialWrap">
+
+                <div class="start-comic-page active" data-page="1">
+                    <div class="comic-panel main-panel">
+                        <div class="panel-border"></div>
+                        <div class="panel-image">
+                            <img src="images/tutorial/tutorial_01_ameaca.jpg" alt="A Ameaça" onerror="this.style.display='none'">
+                            <div class="image-placeholder"><span class="placeholder-icon">🌌</span><p>A AMEAÇA SE APROXIMA</p></div>
+                        </div>
+                        <div class="panel-text">
+                            <div class="speech-bubble top">
+                                <p class="narrative-text">Uma força sombria emergiu das profundezas do multiverso...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comic-panels-row">
+                        <div class="comic-panel small-panel">
+                            <div class="panel-border"></div>
+                            <div class="panel-content">
+                                <div class="panel-image-small">
+                                    <img src="images/tutorial/tutorial_01b_villains.jpg" alt="Vilões" onerror="this.style.display='none'">
+                                    <div class="image-placeholder small"><span>👹</span></div>
+                                </div>
+                                <div class="caption"><p>Hordas de vilões marcham</p></div>
+                            </div>
+                        </div>
+                        <div class="comic-panel small-panel">
+                            <div class="panel-border"></div>
+                            <div class="panel-content">
+                                <div class="panel-image-small">
+                                    <img src="images/tutorial/tutorial_01c_base.jpg" alt="Base" onerror="this.style.display='none'">
+                                    <div class="image-placeholder small"><span>🏛️</span></div>
+                                </div>
+                                <div class="caption"><p>Sua base é o último refúgio</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comic-title-box">
+                        <h2 class="comic-title">O DESTINO DO UNIVERSO ESTÁ EM SUAS MÃOS</h2>
+                    </div>
+                </div>
+
+                <div class="start-comic-page" data-page="2">
+                    <div class="objective-header">
+                        <div class="shield-logo">🛡️</div>
+                        <h2 class="mission-title">MISSÃO: DEFESA ABSOLUTA</h2>
+                    </div>
+                    <div class="comic-panel main-panel objective-panel">
+                        <div class="panel-border"></div>
+                        <div class="panel-image">
+                            <img src="images/tutorial/tutorial_02_objetivo.jpg" alt="Objetivo" onerror="this.style.display='none'">
+                            <div class="image-placeholder"><span class="placeholder-icon">🎯</span><p>DEFENDA A BASE</p></div>
+                        </div>
+                        <div class="objective-overlay">
+                            <div class="objective-box">
+                                <div class="objective-item"><span class="objective-icon">❌</span><div class="objective-text"><h3>NÃO DEIXE NENHUM VILÃO PASSAR</h3><p>Cada inimigo que alcançar sua base causará dano!</p></div></div>
+                                <div class="objective-item"><span class="objective-icon">❤️</span><div class="objective-text"><h3>PROTEJA A VIDA DA BASE</h3><p>Se chegar a ZERO... game over!</p></div></div>
+                                <div class="objective-item"><span class="objective-icon">🌊</span><div class="objective-text"><h3>SOBREVIVA ÀS ONDAS</h3><p>Cada fase traz inimigos mais fortes!</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-comic-page" data-page="3">
+                    <div class="comic-header"><h2 class="section-title">🦸 RECRUTE SEUS CHAMPIONS</h2></div>
+                    <div class="tutorial-grid">
+                        <div class="tutorial-step"><div class="step-number">1</div><div class="step-content"><div class="step-image"><img src="images/tutorial/tutorial_03a_click.jpg" alt="Clique" onerror="this.style.display='none'"><div class="image-placeholder small"><span>👆</span></div></div><h3>CLIQUE NO MAPA</h3><p>Posição estratégica ao lado do caminho</p></div></div>
+                        <div class="tutorial-step"><div class="step-number">2</div><div class="step-content"><div class="step-image"><img src="images/tutorial/tutorial_03b_choose.jpg" alt="Escolha" onerror="this.style.display='none'"><div class="image-placeholder small"><span>🦸</span></div></div><h3>ESCOLHA UM CHAMPION</h3><p>Cada herói tem habilidades únicas</p></div></div>
+                        <div class="tutorial-step"><div class="step-number">3</div><div class="step-content"><div class="step-image"><img src="images/tutorial/tutorial_03c_money.jpg" alt="Dinheiro" onerror="this.style.display='none'"><div class="image-placeholder small"><span>💰</span></div></div><h3>GASTE SEU DINHEIRO</h3><p>Ganhe mais derrotando inimigos</p></div></div>
+                    </div>
+                </div>
+
+                <div class="start-comic-page" data-page="4">
+                    <div class="comic-header"><h2 class="section-title">⚡ EVOLUA E DOMINE</h2></div>
+                    <div class="upgrade-showcase">
+                        <div class="showcase-panel">
+                            <div class="panel-border"></div>
+                            <div class="upgrade-info">
+                                <div class="upgrade-item"><div class="upgrade-icon level">⬆️</div><div class="upgrade-text"><h3>FAÇA UPGRADE</h3><p>Clique em um champion e melhore seus atributos</p></div></div>
+                                <div class="upgrade-item"><div class="upgrade-icon power">⚡</div><div class="upgrade-text"><h3>AUMENTE O PODER</h3><p>Mais dano, maior alcance, ataques mais rápidos!</p></div></div>
+                                <div class="upgrade-item"><div class="upgrade-icon ability">🎯</div><div class="upgrade-text"><h3>DESBLOQUEIE HABILIDADES</h3><p>Champions evoluídos ganham poderes especiais!</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-comic-page" data-page="5">
+                    <div class="ready-box" style="margin-top:20px;">
+                        <h2 class="ready-title">ESTÁ PRONTO PARA A BATALHA?</h2>
+                        <p class="ready-subtitle">O destino do universo aguarda sua resposta...</p>
+                    </div>
+                    <div class="final-objectives">
+                        <div class="final-objective-card"><span class="card-icon">🏆</span><h3>COMPLETE AS FASES</h3><p>Sobreviva a todas as ondas</p></div>
+                        <div class="final-objective-card"><span class="card-icon">⭐</span><h3>RECOMPENSAS</h3><p>Ganhe baús com novos champions</p></div>
+                        <div class="final-objective-card"><span class="card-icon">👑</span><h3>SEJA LENDÁRIO</h3><p>Mostre suas habilidades estratégicas</p></div>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="start-nav">
+                    <button class="comic-nav-btn prev" id="startPrevBtn" disabled>‹ ANTERIOR</button>
+                    <div class="start-dots">
+                        <span class="start-dot active" data-page="1"></span>
+                        <span class="start-dot" data-page="2"></span>
+                        <span class="start-dot" data-page="3"></span>
+                        <span class="start-dot" data-page="4"></span>
+                        <span class="start-dot" data-page="5"></span>
+                    </div>
+                    <button class="comic-nav-btn next" id="startNextBtn">PRÓXIMO ›</button>
+                </div>
+            </div>
+
+            <!-- Botão iniciar -->
+            <div class="start-actions">
+                <button id="startGameBtn">⚡ COMEÇAR</button>
+                <p class="start-hint">ou pressione <kbd>P</kbd> para começar</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container vazio corrigido -->
+    <div id="menu"></div>
+
+    <!-- MENU DE PAUSE COMPLETO -->
+    <div id="pauseMenuOverlay" style="display: none;">
+        <div id="pauseMenuContainer">
+            <div id="pauseMenuHeader">
+                <div class="pause-title">
+                    <span class="pause-icon">⏸️</span>
+                    <h1>MARVEL CONQUEST</h1>
+                    <span class="pause-subtitle">PAUSED</span>
+                </div>
+            </div>
+
+            <!-- MENU PRINCIPAL -->
+            <div id="pauseMainMenu" class="pause-panel active">
+                <button class="pause-btn pause-btn-primary" data-action="continue">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">CONTINUAR</span>
+                    <span class="btn-hint">Pressione P</span>
+                </button>
+
+                <button class="pause-btn pause-btn-warning" data-action="restart">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">REINICIAR</span>
+                    <span class="btn-hint">Novo Jogo</span>
+                </button>
+
+                <button class="pause-btn pause-btn-info" data-action="tutorial">
+                    <span class="btn-icon">🎓</span>
+                    <span class="btn-text">COMO JOGAR</span>
+                    <span class="btn-hint">Tutorial Interativo</span>
+                </button>
+
+                <button class="pause-btn pause-btn-secondary" data-action="music">
+                    <span class="btn-icon">🎵</span>
+                    <span class="btn-text">Música</span>
+                    <span class="btn-hint">Música</span>
+                </button>
+
+                <button class="pause-btn pause-btn-info" data-action="options">
+                    <span class="btn-icon">⚙️</span>
+                    <span class="btn-text">OPÇÕES</span>
+                    <span class="btn-hint">Configurações</span>
+                </button>
+
+                <button class="pause-btn pause-btn-danger" data-action="watcher">
+                    <span class="btn-icon">👁️</span>
+                    <span class="btn-text">PAINEL DO VIGIA</span>
+                    <span class="btn-hint">Dev Tools & Cheats</span>
+                </button>
+
+                <button class="pause-btn pause-btn-special" data-action="info">
+                    <span class="btn-icon">📖</span>
+                    <span class="btn-text">HALL DOS HERÓIS</span>
+                    <span class="btn-hint">Informações dos Champions</span>
+                </button>
+
+                <button class="pause-btn" data-action="villains">
+                    <span class="btn-icon">🦹‍♂️</span>
+                    <span class="btn-text">Arquivo de Vilões</span>
+                    <span class="btn-subtitle">Inimigos enfrentados</span>
+                </button>
+            </div>
+            <!-- PAINEL DE OPÇÕES -->
+            <div id="pauseOptionsPanel" class="pause-panel">
+                <button class="back-btn" data-back="main">← Voltar</button>
+                <h2 class="panel-title">⚙️ CONFIGURAÇÕES</h2>
+
+                <div class="option-group">
+
+                    <label class="option-label">
+                        <span class="option-icon">🎬</span>
+                        <div class="option-info">
+                            <h3>Animação do Baú</h3>
+                            <p>Ativa/desativa a animação de abertura do baú</p>
+                        </div>
+
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="chestAnimationToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+
+                        <span>🔊 Volume de Efeitos</span>
+                        <input type="range" id="volumeEffects" min="0" max="100" value="70">
+                        <span class="option-value">70%</span>
+                    </label>
+
+                    <label class="option-label">
+                        <span>🎵 Volume de Música</span>
+                        <input type="range" id="volumeMusic" min="0" max="100" value="50">
+                        <span class="option-value">50%</span>
+                    </label>
+
+                    <label class="option-label">
+                        <span>🎨 Qualidade Gráfica</span>
+                        <select id="graphicsQuality" class="option-select">
+                            <option value="low">Baixa</option>
+                            <option value="medium" selected>Média</option>
+                            <option value="high">Alta</option>
+                            <option value="ultra">Ultra</option>
+                        </select>
+                    </label>
+
+                    <label class="option-label checkbox">
+                        <input type="checkbox" id="showFPS" checked>
+                        <span>📊 Mostrar FPS</span>
+                    </label>
+
+                    <label class="option-label checkbox">
+                        <input type="checkbox" id="particleEffects" checked>
+                        <span>✨ Efeitos de Partículas</span>
+                    </label>
+
+                    <label class="option-label checkbox">
+                        <input type="checkbox" id="screenShake" checked>
+                        <span>📳 Screen Shake</span>
+                    </label>
+                </div>
+
+                <button class="pause-btn pause-btn-primary" data-action="saveOptions">
+                    💾 SALVAR CONFIGURAÇÕES
+                </button>
+            </div>
+
+            <!-- PAINEL DO VIGIA -->
+            <div id="pauseWatcherPanel" class="pause-panel">
+                <button class="back-btn" data-back="main">← Voltar</button>
+
+                <div class="watcher-header">
+                    <div class="watcher-logo">👁️</div>
+                    <div class="watcher-title">
+                        <h2>PAINEL DO VIGIA</h2>
+                        <p class="watcher-subtitle">⚠️ ACESSO RESTRITO - APENAS DESENVOLVEDORES</p>
+                    </div>
+                </div>
+
+                <div class="watcher-warning">
+                    <span class="warning-icon">⚠️</span>
+                    <p>Estas ferramentas são para testes e desenvolvimento. Use com responsabilidade.</p>
+                </div>
+
+                <!-- SELETOR DE RECOMPENSAS -->
+                <div class="watcher-section">
+                    <h3 class="section-title">🎁 GERADOR DE RECOMPENSAS</h3>
+
+                    <div class="watcher-control">
+                        <label class="watcher-label">
+                            <span>Tipo de Recompensa:</span>
+                            <select id="devRewardType" class="watcher-select">
+                                <option value="tool">🔧 Ferramenta</option>
+                                <option value="item">📦 Item</option>
+                            </select>
+                        </label>
+
+                        <label class="watcher-label">
+                            <span>Raridade:</span>
+                            <select id="devRewardRarity" class="watcher-select">
+                                <option value="basic">⚪ Básico</option>
+                                <option value="rare">🔵 Raro</option>
+                                <option value="epic">🟣 Épico</option>
+                                <option value="legendary">🟠 Lendário</option>
+                            </select>
+                        </label>
+
+                        <label class="watcher-label">
+                            <span>Recompensa Específica:</span>
+                            <select id="devRewardSpecific" class="watcher-select">
+                                <!-- Preenchido dinamicamente -->
+                            </select>
+                        </label>
+
+                        <button class="watcher-btn" id="spawnRewardBtn">
+                            🎁 GERAR RECOMPENSA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CHEATS DE RECURSOS -->
+                <div class="watcher-section">
+                    <h3 class="section-title">💰 RECURSOS</h3>
+
+                    <div class="watcher-grid">
+                        <button class="watcher-btn small" data-cheat="money1000">💵 +$1,000</button>
+                        <button class="watcher-btn small" data-cheat="money10000">💵 +$10,000</button>
+                        <button class="watcher-btn small" data-cheat="money100000">💵 +$100,000</button>
+                        <button class="watcher-btn small" data-cheat="maxMoney">💎 $ Máximo</button>
+                        <button class="watcher-btn small" data-cheat="healBase">❤️ Curar Base</button>
+                        <button class="watcher-btn small" data-cheat="invincibleBase">🛡️ Base Invencível</button>
+                    </div>
+                </div>
+
+                <!-- CHEATS DE GAMEPLAY -->
+                <div class="watcher-section">
+                    <h3 class="section-title">⚡ GAMEPLAY</h3>
+
+                    <div class="watcher-grid">
+                        <button class="watcher-btn small" data-cheat="skipPhase">⏭️ Pular Fase</button>
+                        <button class="watcher-btn small" data-cheat="killAllEnemies">💀 Matar Inimigos</button>
+                        <button class="watcher-btn small" data-cheat="slowDown">🐌 0.5x Velocidade</button>
+                        <button class="watcher-btn small" data-cheat="normalSpeed">▶️ Velocidade Normal</button>
+                        <button class="watcher-btn small" data-cheat="speedUp">🚀 2x Velocidade</button>
+                        <button class="watcher-btn small" data-cheat="godMode">👑 God Mode</button>
+                        <button class="watcher-btn small" data-cheat="resetGame">🔄 Reset Game</button>
+                    </div>
+                </div>
+
+                <!-- CHEATS DE CHAMPIONS -->
+                <div class="watcher-section">
+                    <h3 class="section-title">🦸 CHAMPIONS</h3>
+
+                    <div class="watcher-grid">
+                        <button class="watcher-btn small" data-cheat="healAllChampions">💚 Curar Todos</button>
+                        <button class="watcher-btn small" data-cheat="maxLevelChampions">⬆️ Max Level</button>
+                        <button class="watcher-btn small" data-cheat="unlockAllAbilities">🔓 Todas Habilidades</button>
+                        <button class="watcher-btn small" data-cheat="removeAllChampions">❌ Remover Todos</button>
+                        <button id="btn-watcher-unlock-all" class="watcher-btn glow-effect">🔓 Desbloquear Todos os Heróis</button>
+                    </div>
+                </div>
+                <!-- INFO DO JOGO -->
+                <div class="watcher-section">
+                    <h3 class="section-title">📊 INFORMAÇÕES</h3>
+
+                    <div class="watcher-info">
+                        <div class="info-row">
+                            <span>Fase Atual:</span>
+                            <span id="watcherPhase">-</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Champions Vivos:</span>
+                            <span id="watcherChampions">-</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Inimigos Ativos:</span>
+                            <span id="watcherEnemies">-</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>FPS Médio:</span>
+                            <span id="watcherFPS">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- FIM pauseWatcherPanel -->
+
+            <!-- HALL DOS HERÓIS -->
+            <div id="pauseInfoPanel" class="pause-panel">
+                <button class="back-btn" data-back="main">← Voltar</button>
+                <h2 class="panel-title">📖 HALL DOS HERÓIS</h2>
+
+                <div id="heroGallery">
+                    <!-- Grid preenchido via JS -->
+                </div>
+
+                <!-- MODAL DE DETALHES DO HERÓI -->
+                <div id="heroDetailModal" style="display: none;">
+                    <button class="modal-close">✕</button>
+
+                    <div class="hero-detail-content">
+                        <div class="hero-detail-left">
+                            <img id="heroDetailImage" src="" alt="Champion">
+
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">💰 Custo</span>
+                                    <span class="stat-value" id="heroCost">-</span>
+                                </div>
+
+                                <div class="stat-item">
+                                    <span class="stat-label">❤️ HP</span>
+                                    <span class="stat-value" id="heroHP">-</span>
+                                </div>
+
+                                <div class="stat-item">
+                                    <span class="stat-label">⚔️ Dano</span>
+                                    <span class="stat-value" id="heroDamage">-</span>
+                                </div>
+
+                                <div class="stat-item">
+                                    <span class="stat-label">🎯 Alcance</span>
+                                    <span class="stat-value" id="heroRange">-</span>
+                                </div>
+
+                                <div class="stat-item">
+                                    <span class="stat-label">⏱️ Cooldown</span>
+                                    <span class="stat-value" id="heroCooldown">-</span>
+                                </div>
+
+                                <!-- HQ -->
+                                <div class="comic-section">
+                                    <div class="comic-label">📖 Primeira Aparição</div>
+
+                                    <div class="comic-container">
+                                        <img id="heroComicThumb" class="comic-thumb" src="" alt="Capa da HQ">
+
+                                        <div class="comic-preview" id="heroComicPreview">
+                                            <img src="" alt="Preview">
+                                        </div>
+                                    </div>
+
+                                    <div class="comic-title" id="heroFirstAppear">-</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hero-detail-right">
+                            <h3 id="heroName">Champion</h3>
+                            <p class="hero-description" id="heroDescription"></p>
+
+                            <div class="hero-abilities">
+                                <h4>🎯 HABILIDADES</h4>
+                                <div id="heroAbilitiesList"></div>
+                            </div>
+
+                            <div class="hero-tips">
+                                <h4>💡 DICAS</h4>
+                                <ul id="heroTipsList"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- FIM heroDetailModal -->
+            </div> <!-- FIM pauseInfoPanel -->
+            <!-- PAINEL DE VILÕES -->
+            <div id="pauseVillainsPanel" class="pause-panel">
+                <button class="back-btn" data-back="main">⬅️ Voltar</button>
+
+                <h2 style="color: #ff0000; text-align: center; margin-bottom: 30px;">
+                    🦹‍♂️ ARQUIVO DE VILÕES S.H.I.E.L.D.
+                </h2>
+
+                <div class="discovery-progress">
+                    <div class="progress-header">
+                        <span>📊 PROGRESSO DE DESCOBERTAS</span>
+                        <span id="villainProgress">0 / 0 (0%)</span>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="villainProgressBar" style="width: 0%;"></div>
+                    </div>
+
+                    <p style="font-size: 12px; color: #00ffff; margin-top: 10px; text-align: center;">
+                        ⚠️ Enfrente vilões durante as missões para desbloquear suas informações
+                    </p>
+                </div>
+
+                <div id="villainGallery"
+                     style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; margin-top: 30px;">
+                </div>
+            </div> <!-- FIM pauseVillainsPanel -->
+
+            <!-- MODAL DO VILÃO -->
+            <div id="villainDetailModal"
+                 style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                        background: rgba(0, 0, 0, 0.95); z-index: 10000; justify-content: center; align-items: center;">
+
+                <button class="modal-close"
+                        onclick="if(window.pauseMenu) pauseMenu.closeVillainModal()">✕</button>
+
+                <div class="hero-detail-content"
+                     style="display: flex; gap: 40px; max-width: 1000px; width: 90%; max-height: 80vh;
+                            overflow-y: auto; padding: 40px;
+                            background: linear-gradient(135deg, rgba(40, 10, 10, 0.95),
+                            rgba(20, 5, 5, 0.95)); border-radius: 20px;
+                            border: 2px solid rgba(255, 0, 0, 0.5);">
+
+                    <div class="hero-detail-left" style="flex: 0 0 300px;">
+                        <img id="villainDetailImage" src="" alt="Vilão"
+                             style="width: 100%; border-radius: 15px;
+                                    border: 3px solid rgba(255, 0, 0, 0.5); margin-bottom: 20px;">
+
+                        <div class="danger-badge">
+                            <span class="danger-label">⚠️ PERICULOSIDADE</span>
+                            <div class="danger-bars" id="villainDangerBars"></div>
+                        </div>
+
+                        <div class="comic-section" style="margin-top: 20px;">
+                            <div class="comic-label"
+                                 style="text-align: center; margin-bottom: 10px;">📖 Primeira Aparição</div>
+
+                            <div class="comic-container"
+                                 style="position: relative; width: 120px; margin: 0 auto;">
+
+                                <img id="villainComicThumb" class="comic-thumb" src="" alt="Capa HQ"
+                                     style="width: 120px; height: 180px; display: block; border-radius: 8px;
+                                            border: 3px solid rgba(255, 0, 0, 0.5); cursor: zoom-in;">
+
+                                <div class="comic-preview" id="villainComicPreview">
+                                    <img src="" alt="Preview">
+                                </div>
+                            </div>
+
+                            <div id="villainFirstAppear"
+                                 style="text-align: center; margin-top: 10px; font-size: 12px; color: #ffaaaa;">
+                                -
+                            </div>
+                        </div>
+                    </div> <!-- FIM hero-detail-left -->
+
+                    <div class="hero-detail-right" style="flex: 1;">
+                        <div class="villain-header">
+                            <h2 id="villainName"
+                                style="color: #ff0000; font-size: 32px; margin-bottom: 10px;">
+                                Nome do Vilão
+                            </h2>
+
+                            <div class="villain-badges">
+                                <span class="badge-class" id="villainClass">Classe</span>
+                                <span class="badge-status" id="villainStatus">Status</span>
+                            </div>
+                        </div>
+
+                        <div class="info-section" style="margin-top: 20px;">
+                            <h3 style="color: #ff0000; font-size: 18px; margin-bottom: 15px;
+                                       padding-bottom: 10px; border-bottom: 2px solid #ff0000;">
+                                📋 INFORMAÇÕES BÁSICAS
+                            </h3>
+
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Nome Real:</span>
+                                    <span class="info-value" id="villainRealName">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Espécie:</span>
+                                    <span class="info-value" id="villainSpecies">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Origem:</span>
+                                    <span class="info-value" id="villainOrigin">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Altura / Peso:</span>
+                                    <span class="info-value" id="villainSize">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Última Localização:</span>
+                                    <span class="info-value" id="villainLocation">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hero-description"
+                             style="margin-top: 20px; padding: 15px;
+                                    background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
+                            <p id="villainDescription">Descrição do vilão...</p>
+                        </div>
+
+                        <div class="abilities-section" style="margin-top: 20px;">
+                            <h3 style="color: #ff0000; font-size: 18px; margin-bottom: 15px;
+                                       padding-bottom: 10px; border-bottom: 2px solid #ff0000;">
+                                🧬 HABILIDADES CONHECIDAS
+                            </h3>
+                            <div id="villainAbilitiesList" class="abilities-list"></div>
+                        </div>
+
+                        <div class="attacks-section" style="margin-top: 20px;">
+                            <h3 style="color: #ff0000; font-size: 18px; margin-bottom: 15px;
+                                       padding-bottom: 10px; border-bottom: 2px solid #ff0000;">
+                                ⚔️ ATAQUES NO JOGO
+                            </h3>
+                            <div id="villainAttacksList" class="abilities-list"></div>
+                        </div>
+
+                        <div class="weakness-section" style="margin-top: 20px;">
+                            <h3 style="color: #ff0000; font-size: 18px; margin-bottom: 15px;
+                                       padding-bottom: 10px; border-bottom: 2px solid #ff0000;">
+                                🎯 FRAQUEZAS IDENTIFICADAS
+                            </h3>
+                            <ul id="villainWeaknessList" class="tips-list"></ul>
+                        </div>
+
+                        <div class="curiosities-section" style="margin-top: 20px;">
+                            <h3 style="color: #ff0000; font-size: 18px; margin-bottom: 15px;
+                                       padding-bottom: 10px; border-bottom: 2px solid #ff0000;">
+                                💡 CURIOSIDADES
+                            </h3>
+                            <ul id="villainCuriositiesList" class="tips-list"></ul>
+                        </div>
+
+                        <div class="tactical-warning" style="margin-top: 20px;">
+                            <strong>⚠️ OBSERVAÇÕES TÁTICAS S.H.I.E.L.D.:</strong>
+                            <p id="villainObservations">-</p>
+                        </div>
+
+                    </div> <!-- FIM hero-detail-right -->
+
+                </div> <!-- FIM hero-detail-content -->
+            </div> <!-- FIM villainDetailModal -->
+            <!-- PAINEL DE MÚSICA -->
+            <div id="musicPanel" class="pause-panel">
+                <button class="back-btn" data-back="main">⬅️ Voltar</button>
+                <h2>🎵 Trilha Sonora</h2>
+
+                <div class="music-controls">
+                    <audio id="gameAudio" preload="metadata"></audio>
+
+                    <div class="cassette-player">
+                        <div class="cassette-screw"></div>
+                        <div class="cassette-screw"></div>
+                        <div class="cassette-screw"></div>
+                        <div class="cassette-screw"></div>
+
+                        <div class="cassette-label" id="cassetteLabel">
+                            🎵 MARVEL CONQUEST 🎵
+                        </div>
+
+                        <div class="cassette-window">
+                            <div class="cassette-reels">
+                                <div class="cassette-reel left" id="leftReel">
+                                    <div class="reel-tape"></div>
+                                    <div class="reel-center"></div>
+                                </div>
+
+                                <div class="cassette-reel right" id="rightReel">
+                                    <div class="reel-tape"></div>
+                                    <div class="reel-center"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cassette-head"></div>
+                    </div>
+
+                    <div class="current-track">
+                        <div class="track-info">
+                            <div class="track-name" id="currentTrackName">
+                                Nenhuma música tocando
+                            </div>
+                            <div class="track-time">
+                                <span id="currentTime">0:00</span> /
+                                <span id="totalTime">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <input type="range" id="musicProgress" min="0" max="100" value="0"
+                                   class="progress-bar">
+                        </div>
+                    </div>
+
+                    <div class="player-controls">
+                        <button class="control-btn" id="prevBtn" title="Anterior">⏮️</button>
+                        <button class="control-btn large" id="playPauseBtn" title="Play/Pause">▶️</button>
+                        <button class="control-btn" id="nextBtn" title="Próxima">⏭️</button>
+                        <button class="control-btn" id="shuffleBtn" title="Aleatório">🔀</button>
+                        <button class="control-btn" id="repeatBtn" title="Repetir">🔁</button>
+                    </div>
+
+                    <div class="volume-control">
+                        <span>🔊</span>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                        <span id="volumeValue">70%</span>
+                    </div>
+
+                    <div class="playlist-container">
+                        <h3>📂 Playlist</h3>
+
+                        <input type="file" id="musicFileInput" accept="audio/*" multiple
+                               style="display: none;">
+
+                        <button class="btn-secondary" id="addMusicBtn">➕ Adicionar Músicas</button>
+
+                        <div class="playlist" id="musicPlaylist"></div>
+                    </div>
+
+                    <div class="music-shortcuts">
+                        <p><strong>Atalhos:</strong></p>
+                        <p>• <kbd>M</kbd> - Play/Pause</p>
+                        <p>• <kbd>N</kbd> - Próxima música</p>
+                        <p>• <kbd>B</kbd> - Música anterior</p>
+                    </div>
+                </div>
+            </div> <!-- FIM musicPanel -->
+
+        <!-- PAINEL DO TUTORIAL (HQ NARRATIVA) -->
+        <div id="pauseTutorialPanel" class="pause-panel">
+            <button class="back-btn" data-back="main">← Voltar</button>
+            
+            <div class="comic-tutorial-container">
+                
+                <!-- ==========================================
+                    PÁGINA 1 - A AMEAÇA
+                    ========================================== -->
+                <div class="comic-page active" data-page="1">
+                    <div class="comic-panel main-panel">
+                        <div class="panel-border"></div>
+                        
+                        <div class="panel-image">
+                            <img src="images/tutorial/tutorial_01_ameaca.jpg" alt="A Ameaça" id="tutorialImg1">
+                            <!-- Placeholder caso não tenha imagem -->
+                            <div class="image-placeholder">
+                                <span class="placeholder-icon">🌌</span>
+                                <p>A AMEAÇA SE APROXIMA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="panel-text">
+                            <div class="speech-bubble top">
+                                <p class="narrative-text">
+                                    Uma força sombria emergiu das profundezas do multiverso...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comic-panels-row">
+                        <div class="comic-panel small-panel">
+                            <div class="panel-border"></div>
+                            <div class="panel-content">
+                                <div class="panel-image-small">
+                                    <img src="images/tutorial/tutorial_01b_villains.jpg" alt="Vilões">
+                                    <div class="image-placeholder small">
+                                        <span>👹</span>
+                                    </div>
+                                </div>
+                                <div class="caption">
+                                    <p>Hordas de vilões marcham</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comic-panel small-panel">
+                            <div class="panel-border"></div>
+                            <div class="panel-content">
+                                <div class="panel-image-small">
+                                    <img src="images/tutorial/tutorial_01c_base.jpg" alt="Base">
+                                    <div class="image-placeholder small">
+                                        <span>🏛️</span>
+                                    </div>
+                                </div>
+                                <div class="caption">
+                                    <p>Sua base é o último refúgio</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comic-title-box">
+                        <h2 class="comic-title">O DESTINO DO UNIVERSO ESTÁ EM SUAS MÃOS</h2>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                    PÁGINA 2 - O OBJETIVO
+                    ========================================== -->
+                <div class="comic-page" data-page="2">
+                    <div class="objective-header">
+                        <div class="shield-logo">🛡️</div>
+                        <h2 class="mission-title">MISSÃO: DEFESA ABSOLUTA</h2>
+                    </div>
+                    
+                    <div class="comic-panel main-panel objective-panel">
+                        <div class="panel-border"></div>
+                        
+                        <div class="panel-image">
+                            <img src="images/tutorial/tutorial_02_objetivo.jpg" alt="Objetivo" id="tutorialImg2">
+                            <div class="image-placeholder">
+                                <span class="placeholder-icon">🎯</span>
+                                <p>DEFENDA A BASE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="objective-overlay">
+                            <div class="objective-box">
+                                <div class="objective-item">
+                                    <span class="objective-icon">❌</span>
+                                    <div class="objective-text">
+                                        <h3>NÃO DEIXE NENHUM VILÃO PASSAR</h3>
+                                        <p>Cada inimigo que alcançar sua base causará dano crítico!</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="objective-item">
+                                    <span class="objective-icon">❤️</span>
+                                    <div class="objective-text">
+                                        <h3>PROTEJA A VIDA DA BASE</h3>
+                                        <p>Se a vida da base chegar a ZERO... game over!</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="objective-item">
+                                    <span class="objective-icon">🌊</span>
+                                    <div class="objective-text">
+                                        <h3>SOBREVIVA ÀS ONDAS</h3>
+                                        <p>Cada fase traz inimigos mais fortes e numerosos!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-banner">
+                        <span class="warning-icon">⚠️</span>
+                        <p>ATENÇÃO: Os vilões seguem um CAMINHO fixo até sua base. Use isso a seu favor!</p>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                    PÁGINA 3 - COMO JOGAR (CHAMPIONS)
+                    ========================================== -->
+                <div class="comic-page" data-page="3">
+                    <div class="comic-header">
+                        <h2 class="section-title">🦸 RECRUTE SEUS CHAMPIONS</h2>
+                    </div>
+                    
+                    <div class="tutorial-grid">
+                        <div class="tutorial-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-image">
+                                    <img src="images/tutorial/tutorial_03a_click.jpg" alt="Clique">
+                                    <div class="image-placeholder small">
+                                        <span>👆</span>
+                                    </div>
+                                </div>
+                                <h3>CLIQUE NO MAPA</h3>
+                                <p>Escolha uma posição estratégica ao lado do caminho dos inimigos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-image">
+                                    <img src="images/tutorial/tutorial_03b_choose.jpg" alt="Escolha">
+                                    <div class="image-placeholder small">
+                                        <span>🦸</span>
+                                    </div>
+                                </div>
+                                <h3>ESCOLHA UM CHAMPION</h3>
+                                <p>Cada herói tem habilidades únicas. Escolha sabiamente!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-image">
+                                    <img src="images/tutorial/tutorial_03c_money.jpg" alt="Dinheiro">
+                                    <div class="image-placeholder small">
+                                        <span>💰</span>
+                                    </div>
+                                </div>
+                                <h3>GASTE SEU DINHEIRO</h3>
+                                <p>Cada champion custa dinheiro. Ganhe mais derrotando inimigos!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comic-panel tip-panel">
+                        <div class="panel-border gold"></div>
+                        <div class="tip-content">
+                            <span class="tip-icon">💡</span>
+                            <div class="tip-text">
+                                <h4>DICA ESTRATÉGICA:</h4>
+                                <p>Posicione champions próximos às CURVAS do caminho - assim eles atacam os inimigos por mais tempo!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                    PÁGINA 4 - ESTRATÉGIA E UPGRADES
+                    ========================================== -->
+                <div class="comic-page" data-page="4">
+                    <div class="comic-header">
+                        <h2 class="section-title">⚡ EVOLUA E DOMINE</h2>
+                    </div>
+                    
+                    <div class="upgrade-showcase">
+                        <div class="showcase-panel">
+                            <div class="panel-border"></div>
+                            <div class="showcase-image">
+                                <img src="images/tutorial/tutorial_04_upgrade.jpg" alt="Upgrade" id="tutorialImg4">
+                                <div class="image-placeholder">
+                                    <span class="placeholder-icon">⬆️</span>
+                                    <p>EVOLUÇÃO DE PODER</p>
+                                </div>
+                            </div>
+                            
+                            <div class="upgrade-info">
+                                <div class="upgrade-item">
+                                    <div class="upgrade-icon level">⬆️</div>
+                                    <div class="upgrade-text">
+                                        <h3>FAÇA UPGRADE</h3>
+                                        <p>Clique em um champion no mapa e melhore seus atributos</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="upgrade-item">
+                                    <div class="upgrade-icon power">⚡</div>
+                                    <div class="upgrade-text">
+                                        <h3>AUMENTE O PODER</h3>
+                                        <p>Mais dano, maior alcance, ataques mais rápidos!</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="upgrade-item">
+                                    <div class="upgrade-icon ability">🎯</div>
+                                    <div class="upgrade-text">
+                                        <h3>DESBLOQUEIE HABILIDADES</h3>
+                                        <p>Champions evoluídos ganham poderes especiais devastadores!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="strategy-boxes">
+                        <div class="strategy-box">
+                            <h4>🔥 COMBINE CHAMPIONS</h4>
+                            <p>Use diferentes heróis juntos para criar sinergias poderosas!</p>
+                        </div>
+                        
+                        <div class="strategy-box">
+                            <h4>🎲 ADAPTE-SE</h4>
+                            <p>Cada onda é diferente. Ajuste sua estratégia conforme necessário!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                    PÁGINA 5 - FINAL / MOTIVAÇÃO
+                    ========================================== -->
+                <div class="comic-page" data-page="5">
+                    <div class="comic-panel epic-panel">
+                        <div class="panel-border epic"></div>
+                        
+                        <div class="panel-image epic">
+                            <img src="images/tutorial/tutorial_05_epic.jpg" alt="Épico" id="tutorialImg5">
+                            <div class="image-placeholder epic">
+                                <span class="placeholder-icon">🌟</span>
+                                <p>A BATALHA FINAL</p>
+                            </div>
+                        </div>
+                        
+                        <div class="epic-overlay">
+                            <div class="epic-speech-bubble">
+                                <p class="epic-text">
+                                    O MULTIVERSO CONTA COM VOCÊ, HERÓI.
+                                </p>
+                                <p class="epic-subtext">
+                                    Cada decisão importa. Cada champion faz diferença.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="final-objectives">
+                        <div class="final-objective-card">
+                            <span class="card-icon">🏆</span>
+                            <h3>COMPLETE AS FASES</h3>
+                            <p>Sobreviva a todas as ondas de inimigos</p>
+                        </div>
+                        
+                        <div class="final-objective-card">
+                            <span class="card-icon">⭐</span>
+                            <h3>DESBLOQUEIE RECOMPENSAS</h3>
+                            <p>Ganhe baús com novos champions e itens</p>
+                        </div>
+                        
+                        <div class="final-objective-card">
+                            <span class="card-icon">👑</span>
+                            <h3>SEJA LENDÁRIO</h3>
+                            <p>Mostre suas habilidades estratégicas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ready-box">
+                        <h2 class="ready-title">ESTÁ PRONTO PARA A BATALHA?</h2>
+                        <p class="ready-subtitle">O destino do universo aguarda sua resposta...</p>
+                    </div>
+                </div>
+
+                <!-- CONTROLES DE NAVEGAÇÃO -->
+                <div class="comic-navigation">
+                    <button class="comic-nav-btn prev" id="comicPrevBtn" disabled>
+                        <span>‹</span> ANTERIOR
+                    </button>
+                    
+                    <div class="page-indicators">
+                        <div class="page-dot active" data-page="1"></div>
+                        <div class="page-dot" data-page="2"></div>
+                        <div class="page-dot" data-page="3"></div>
+                        <div class="page-dot" data-page="4"></div>
+                        <div class="page-dot" data-page="5"></div>
+                    </div>
+                    
+                    <button class="comic-nav-btn next" id="comicNextBtn">
+                        PRÓXIMO <span>›</span>
+                    </button>
+                </div>
+                
+            </div>
+        </div>    
+        
+        </div> <!-- FIM pauseMenuContainer -->
+    </div> <!-- FIM pauseMenuOverlay -->
+    
+    <!-- MENSAGEM DE PAUSA SIMPLES -->
+<!--     <div id="pausadoMsg" style="display: none;">
+        <h2>PAUSADO</h2>
+        <p>Pressione 'P' para continuar.</p>
+    </div> -->
+
+    <!-- CONTÊINER GLOBAL DE NOTIFICAÇÕES -->
+    <div id="notificationContainer"></div>
+
+    <!-- ================================================
+         GAME OVER — ESTILO HQ RASGANDO
+         Para acionar: window.showComicGameOver()
+         ================================================ -->
+
+    <!-- Fundo queimado -->
+    <div id="gosBurnBg"></div>
+    <!-- Linhas cinéticas -->
+    <div id="gosKinetic"></div>
+    <!-- Halftone dots -->
+    <div id="gosHalftone"></div>
+    <!-- Manchas de tinta -->
+    <div class="gos-ink" id="gosInk1"></div>
+    <div class="gos-ink" id="gosInk2"></div>
+    <div class="gos-ink" id="gosInk3"></div>
+    <!-- Canvas do rasgo -->
+    <canvas id="gosTearCanvas"></canvas>
+    <!-- SVG rachaduras -->
+    <svg id="gosCrackOverlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+            <filter id="gosRoughen">
+                <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.5"/>
+            </filter>
+        </defs>
+        <g id="gosCrackLines" stroke="white" stroke-width="0.3" fill="none" filter="url(#gosRoughen)" opacity="0.9"></g>
+    </svg>
+    <!-- Metades da página -->
+    <div id="gosPageLeft">
+        <div class="gos-page-inner">
+            <div class="gos-mini-panel gos-mp1"><div class="gos-mp-label">AVENGERS</div></div>
+            <div class="gos-mini-panel gos-mp2"><div class="gos-mp-label">HYDRA</div></div>
+            <div class="gos-mini-panel gos-mp3"><div class="gos-mp-label">S.H.I.E.L.D</div></div>
+            <div class="gos-mini-panel gos-mp4"><div class="gos-mp-label">INFINITY</div></div>
+        </div>
+    </div>
+    <div id="gosPageRight">
+        <div class="gos-page-inner">
+            <div class="gos-mini-panel gos-mp2"><div class="gos-mp-label">THANOS</div></div>
+            <div class="gos-mini-panel gos-mp4"><div class="gos-mp-label">MARVEL</div></div>
+            <div class="gos-mini-panel gos-mp1"><div class="gos-mp-label">EARTH-616</div></div>
+            <div class="gos-mini-panel gos-mp3"><div class="gos-mp-label">X-MEN</div></div>
+        </div>
+    </div>
+    <!-- RRRAAASH! -->
+    <div id="gosOnomatopeia"><span>RRRAAASH!</span></div>
+    <!-- GAME OVER -->
+    <div id="gosGameOverText">
+        <div class="gos-title">GAME<br>OVER</div>
+        <div class="gos-bar"></div>
+        <div class="gos-subtitle">— O capítulo terminou —</div>
+        <div class="gos-btn-group">
+            <button class="gos-hq-btn gos-primary" id="gosRestartBtn">⚡ Recomeçar a Batalha</button>
+            <button class="gos-hq-btn" id="gosMenuBtn">🏠 Voltar ao Quartel</button>
+        </div>
+    </div>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@700&display=swap');
+
+        /* ── RESET DO OVERLAY ── */
+        #gosBurnBg, #gosKinetic, #gosHalftone, #gosTearCanvas,
+        #gosCrackOverlay, #gosPageLeft, #gosPageRight,
+        #gosOnomatopeia, #gosGameOverText {
+            display: none;
+            pointer-events: none;
+        }
+
+        #gosBurnBg.gos-active, #gosKinetic.gos-active, #gosHalftone.gos-active,
+        #gosTearCanvas.gos-active, #gosCrackOverlay.gos-active,
+        #gosPageLeft.gos-active, #gosPageRight.gos-active,
+        #gosOnomatopeia.gos-active, #gosGameOverText.gos-active {
+            display: block;
+        }
+        #gosGameOverText.gos-active { display: flex; }
+        #gosOnomatopeia.gos-active  { display: flex; }
+
+        /* ── POSICIONAMENTO FIXO ── */
+        #gosBurnBg, #gosKinetic, #gosHalftone, #gosTearCanvas,
+        #gosCrackOverlay, #gosPageLeft, #gosPageRight,
+        #gosOnomatopeia, #gosGameOverText, .gos-ink {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            margin: 0; padding: 0;
+        }
+
+        /* ── Z-INDEX ── */
+        #gosBurnBg       { z-index: 9001; }
+        #gosKinetic      { z-index: 9002; }
+        #gosHalftone     { z-index: 9003; }
+        .gos-ink         { z-index: 9004; }
+        #gosTearCanvas   { z-index: 9005; }
+        #gosCrackOverlay { z-index: 9006; }
+        #gosPageLeft,
+        #gosPageRight    { z-index: 9007; }
+        #gosOnomatopeia  { z-index: 9010; }
+        #gosGameOverText { z-index: 9015; }
+
+        /* ── FUNDO QUEIMADO ── */
+        #gosBurnBg {
+            background:
+                radial-gradient(ellipse at 30% 40%, #1a0800 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, #0d0005 0%, transparent 60%),
+                #0a0007;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        #gosBurnBg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+            opacity: 0.5;
+        }
+
+        /* ── LINHAS CINÉTICAS ── */
+        #gosKinetic { overflow: hidden; opacity: 0; }
+        .gos-kline {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 200vmax; height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255,220,0,0.15), transparent);
+            transform-origin: left center;
+        }
+
+        /* ── HALFTONE ── */
+        #gosHalftone {
+            background-image: radial-gradient(circle, rgba(0,0,0,0.6) 1px, transparent 1px);
+            background-size: 8px 8px;
+            opacity: 0;
+        }
+
+        /* ── MANCHAS DE TINTA ── */
+        .gos-ink {
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #gosInk1 { width: 300px; height: 200px; top: 10%; left: 5%;
+                   background: radial-gradient(ellipse, #8b000088, transparent 70%); }
+        #gosInk2 { width: 250px; height: 180px; top: 60%; right: 8%; left: auto;
+                   background: radial-gradient(ellipse, #00008b66, transparent 70%); }
+        #gosInk3 { width: 200px; height: 150px; bottom: 15%; top: auto; left: 15%;
+                   background: radial-gradient(ellipse, #cc880044, transparent 70%); }
+
+        /* ── CANVAS ── */
+        #gosTearCanvas { pointer-events: none; }
+
+        /* ── SVG CRACK ── */
+        #gosCrackOverlay { pointer-events: none; opacity: 0; }
+
+        /* ── PÁGINAS ── */
+        #gosPageLeft, #gosPageRight {
+            width: 52%; height: 100%;
+            overflow: hidden;
+            will-change: transform;
+        }
+        #gosPageLeft  { left: 0;   clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+        #gosPageRight { left: auto; right: 0; clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%); }
+
+        .gos-page-inner {
+            position: absolute; inset: 0;
+            background: #f5f0e8;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 4px; padding: 4px;
+        }
+        .gos-mini-panel {
+            border: 3px solid #111;
+            overflow: hidden; position: relative;
+        }
+        .gos-mp1 { background: linear-gradient(135deg, #1a3a6b, #0d1f3c); }
+        .gos-mp2 { background: linear-gradient(135deg, #8b0000, #3d0000); }
+        .gos-mp3 { background: linear-gradient(135deg, #3d6b1a, #1e3d0a); }
+        .gos-mp4 { background: linear-gradient(135deg, #5a1a8b, #2d0045); }
+        .gos-mini-panel::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle, rgba(0,0,0,0.4) 1px, transparent 1px);
+            background-size: 6px 6px;
+            opacity: 0.3;
+        }
+        .gos-mp-label {
+            position: absolute; bottom: 6px; left: 8px;
+            font-family: 'Bangers', cursive;
+            font-size: 18px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+
+        /* ── ONOMATOPEIA ── */
+        #gosOnomatopeia {
+            align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+        }
+        #gosOnomatopeia span {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(80px, 18vw, 220px);
+            color: #fff;
+            text-shadow: 6px 6px 0 #cc0000, 12px 12px 0 #880000, -3px -3px 0 #ff4400;
+            letter-spacing: 0.05em;
+            transform: rotate(-8deg) scale(0.3);
+            display: inline-block;
+            -webkit-text-stroke: 3px #000;
+        }
+
+        /* ── FRAGMENTOS ── */
+        .gos-fragment {
+            position: fixed;
+            width: 60px; height: 45px;
+            border: 3px solid #111;
+            z-index: 9008;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .gos-fragment-inner {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Bangers', cursive;
+            font-size: 13px;
+        }
+
+        /* ── GAME OVER TEXTO ── */
+        #gosGameOverText {
+            flex-direction: column;
+            align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+        }
+        .gos-title {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(70px, 15vw, 180px);
+            line-height: 0.85;
+            text-align: center;
+            color: #fff;
+            -webkit-text-stroke: 4px #000;
+            text-shadow: 8px 8px 0 #000, 16px 16px 0 rgba(0,0,0,0.4);
+            letter-spacing: 0.04em;
+            position: relative; display: inline-block;
+        }
+        .gos-title::before {
+            content: 'GAME OVER';
+            position: absolute; inset: 0;
+            color: transparent;
+            -webkit-text-stroke: 8px rgba(180,0,0,0.3);
+            transform: translate(3px, 3px) rotate(-1deg);
+        }
+        .gos-bar {
+            width: clamp(200px, 50vw, 600px);
+            height: 8px;
+            background: #cc0000;
+            border: 3px solid #000;
+            margin: 12px 0;
+            position: relative;
+        }
+        .gos-bar::before, .gos-bar::after {
+            content: '';
+            position: absolute; top: -6px;
+            width: 20px; height: 20px;
+            background: #cc0000;
+            border: 3px solid #000;
+            transform: rotate(45deg);
+        }
+        .gos-bar::before { left: -10px; }
+        .gos-bar::after  { right: -10px; }
+        .gos-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(14px, 2.5vw, 22px);
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 48px;
+        }
+        .gos-btn-group {
+            display: flex; gap: 20px;
+            flex-wrap: wrap; justify-content: center;
+        }
+        .gos-hq-btn {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(18px, 3vw, 28px);
+            letter-spacing: 2px;
+            padding: 14px 36px;
+            border: 4px solid #000;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.1s, box-shadow 0.1s;
+            outline: none;
+            background: #f5f0e8;
+            color: #111;
+            box-shadow: 6px 6px 0 #000;
+            clip-path: polygon(4px 0%, calc(100% - 4px) 0%, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0% calc(100% - 4px), 0% 4px);
+            pointer-events: auto;
+        }
+        .gos-hq-btn::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle, rgba(0,0,0,0.15) 1px, transparent 1px);
+            background-size: 5px 5px;
+            pointer-events: none;
+        }
+        .gos-hq-btn { position: relative; }
+        .gos-hq-btn:hover  { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 #000; }
+        .gos-hq-btn:active { transform: translate(3px,3px);   box-shadow: 3px 3px 0 #000; }
+        .gos-primary { background: #cc0000; color: #fff; -webkit-text-stroke: 1px #000; }
+
+        /* ── TREMOR ── */
+        @keyframes gosShake {
+            0%,100% { transform: translate(0,0) rotate(0); }
+            10% { transform: translate(-4px,2px) rotate(-0.3deg); }
+            20% { transform: translate(5px,-3px) rotate(0.4deg); }
+            30% { transform: translate(-3px,4px) rotate(-0.2deg); }
+            40% { transform: translate(4px,-2px) rotate(0.3deg); }
+            50% { transform: translate(-5px,3px) rotate(-0.4deg); }
+            60% { transform: translate(3px,-4px) rotate(0.2deg); }
+            70% { transform: translate(-4px,2px) rotate(-0.3deg); }
+            80% { transform: translate(5px,3px) rotate(0.4deg); }
+            90% { transform: translate(-2px,-3px) rotate(-0.1deg); }
+        }
+        .gos-shaking { animation: gosShake 0.08s linear infinite; }
+    </style>
+
+    <script>
+    (function() {
+        // ── UTILS ──
+        function rand(min, max) { return Math.random() * (max - min) + min; }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        let gosInitialized = false;
+        let gosTearPoints = [];
+        let gosCanvas, gosCtx;
+
+        function initGOS() {
+            if (gosInitialized) return;
+            gosInitialized = true;
+
+            gosCanvas = document.getElementById('gosTearCanvas');
+            gosCtx    = gosCanvas.getContext('2d');
+            gosCanvas.width  = window.innerWidth;
+            gosCanvas.height = window.innerHeight;
+
+            // Tear path
+            gosTearPoints = [];
+            for (let i = 0; i <= 40; i++) {
+                const t = i / 40;
+                gosTearPoints.push({
+                    x: lerp(gosCanvas.width * 0.35, gosCanvas.width * 0.65, t) + rand(-30, 30),
+                    y: gosCanvas.height * t + rand(-15, 15)
+                });
+            }
+
+            // Build cracks
+            const g = document.getElementById('gosCrackLines');
+            const cracks = [
+                [[50,50],[45,30],[40,15],[38,5]],
+                [[50,50],[55,35],[62,20],[58,8]],
+                [[50,50],[35,55],[20,52],[5,48]],
+                [[50,50],[65,58],[80,54],[95,50]],
+                [[50,50],[48,68],[44,82],[47,95]],
+                [[50,50],[52,70],[58,85],[55,98]],
+                [[50,50],[38,62],[25,70],[10,75]],
+                [[50,50],[62,62],[75,72],[90,78]],
+            ];
+            cracks.forEach(pts => {
+                let d = `M ${pts[0][0]} ${pts[0][1]}`;
+                for (let i = 1; i < pts.length; i++) d += ` L ${pts[i][0]} ${pts[i][1]}`;
+                const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+                path.setAttribute('d', d);
+                path.style.strokeDasharray = '300';
+                path.style.strokeDashoffset = '300';
+                path.style.stroke = 'white';
+                path.style.strokeWidth = '0.4';
+                path.style.transition = `stroke-dashoffset ${rand(0.3,0.6)}s ease-out`;
+                g.appendChild(path);
+            });
+
+            // Build kinetic lines
+            const k = document.getElementById('gosKinetic');
+            for (let i = 0; i < 30; i++) {
+                const line = document.createElement('div');
+                line.className = 'gos-kline';
+                line.style.transform = `translateX(-50%) translateY(-50%) rotate(${rand(-170,-10)}deg)`;
+                line.style.opacity = rand(0.3, 1).toString();
+                line.style.height = rand(1, 4) + 'px';
+                k.appendChild(line);
+            }
+
+            // Botões
+            document.getElementById('gosRestartBtn').addEventListener('click', function() {
+                if (window.gameManager && window.gameManager.restartGame) {
+                    window.gameManager.restartGame();
+                } else {
+                    location.reload();
+                }
+            });
+            document.getElementById('gosMenuBtn').addEventListener('click', function() {
+                if (window.gameManager && window.gameManager.goToMenu) {
+                    window.gameManager.goToMenu();
+                } else {
+                    location.reload();
+                }
+            });
+        }
+
+        function activateAll() {
+            ['gosBurnBg','gosKinetic','gosHalftone','gosTearCanvas',
+             'gosCrackOverlay','gosPageLeft','gosPageRight',
+             'gosOnomatopeia','gosGameOverText',
+             'gosInk1','gosInk2','gosInk3'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('gos-active');
+            });
+        }
+
+        function drawTear(progress) {
+            gosCtx.clearRect(0, 0, gosCanvas.width, gosCanvas.height);
+            if (progress <= 0) return;
+            const endIdx = Math.floor(gosTearPoints.length * progress);
+            if (endIdx < 2) return;
+
+            gosCtx.save();
+            gosCtx.shadowColor = 'rgba(0,0,0,0.8)';
+            gosCtx.shadowBlur = 20;
+
+            gosCtx.beginPath();
+            gosCtx.moveTo(gosTearPoints[0].x, gosTearPoints[0].y);
+            for (let i = 1; i < endIdx; i++) gosCtx.lineTo(gosTearPoints[i].x, gosTearPoints[i].y);
+            gosCtx.strokeStyle = 'rgba(255,255,255,0.9)';
+            gosCtx.lineWidth = 4; gosCtx.lineCap = 'round'; gosCtx.lineJoin = 'round';
+            gosCtx.stroke();
+
+            gosCtx.beginPath();
+            gosCtx.moveTo(gosTearPoints[0].x - 3, gosTearPoints[0].y);
+            for (let i = 1; i < endIdx; i++) gosCtx.lineTo(gosTearPoints[i].x - 3, gosTearPoints[i].y);
+            gosCtx.strokeStyle = 'rgba(0,0,0,0.95)';
+            gosCtx.lineWidth = 8; gosCtx.stroke();
+            gosCtx.restore();
+
+            const tip = gosTearPoints[endIdx - 1];
+            for (let s = 0; s < 5; s++) {
+                gosCtx.beginPath();
+                gosCtx.arc(tip.x + rand(-10,10), tip.y + rand(-10,10), rand(1,4), 0, Math.PI*2);
+                gosCtx.fillStyle = `rgba(255,${Math.floor(rand(150,255))},0,${rand(0.5,1)})`;
+                gosCtx.fill();
+            }
+        }
+
+        function spawnFragments() {
+            const frags = [
+                { text:'POW!',  bg:'#cc0000', color:'#fff' },
+                { text:'BOOM!', bg:'#ff8800', color:'#111' },
+                { text:'...',   bg:'#fff',    color:'#111' },
+                { text:'ZAP!',  bg:'#0044cc', color:'#fff' },
+                { text:'★★★',  bg:'#ffdd00', color:'#111' },
+                { text:'KRAK!', bg:'#880088', color:'#fff' },
+                { text:'!!!',   bg:'#fff',    color:'#cc0000' },
+            ];
+            frags.forEach((f, idx) => {
+                const el = document.createElement('div');
+                el.className = 'gos-fragment';
+                el.style.left = rand(10,80) + '%';
+                el.style.top  = rand(10,80) + '%';
+                el.innerHTML = `<div class="gos-fragment-inner" style="color:${f.color};background:${f.bg}">${f.text}</div>`;
+                document.body.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transition = 'transform 1.2s ease-out, opacity 1.2s ease-out';
+                    el.style.transform = `translate(${rand(-200,200)}px,${rand(-200,200)}px) rotate(${rand(-360,360)}deg) scale(${rand(0.5,1.5)})`;
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 1300);
+                }, 800 + idx * 80);
+            });
+        }
+
+        window.showComicGameOver = function() {
+            initGOS();
+            activateAll();
+
+            const body      = document.body;
+            const burnBg    = document.getElementById('gosBurnBg');
+            const kinetic   = document.getElementById('gosKinetic');
+            const halftone  = document.getElementById('gosHalftone');
+            const crackSVG  = document.getElementById('gosCrackOverlay');
+            const crackLines= document.querySelectorAll('#gosCrackLines path');
+            const onoma     = document.getElementById('gosOnomatopeia');
+            const onoSpan   = onoma.querySelector('span');
+            const pageLeft  = document.getElementById('gosPageLeft');
+            const pageRight = document.getElementById('gosPageRight');
+            const goText    = document.getElementById('gosGameOverText');
+            const inks      = [
+                document.getElementById('gosInk1'),
+                document.getElementById('gosInk2'),
+                document.getElementById('gosInk3')
+            ];
+
+            // Esconde elementos de texto inicialmente
+            goText.querySelectorAll('.gos-title,.gos-bar,.gos-subtitle,.gos-btn-group')
+                  .forEach(el => { el.style.opacity = '0'; });
+
+            // 0ms — tremor
+            body.classList.add('gos-shaking');
+
+            // 300ms — rachaduras
+            setTimeout(() => {
+                crackSVG.style.transition = 'opacity 0.2s';
+                crackSVG.style.opacity = '1';
+                crackLines.forEach(p => { p.style.strokeDashoffset = '0'; });
+            }, 300);
+
+            // 600ms — rasgo
+            setTimeout(() => {
+                let startTime = null;
+                const duration = 600;
+                function animateTear(ts) {
+                    if (!startTime) startTime = ts;
+                    const progress = Math.min((ts - startTime) / duration, 1);
+                    drawTear(progress);
+                    if (progress < 1) requestAnimationFrame(animateTear);
+                }
+                requestAnimationFrame(animateTear);
+            }, 600);
+
+            // 900ms — RRRAAASH!
+            setTimeout(() => {
+                body.classList.remove('gos-shaking');
+                onoma.style.transition = 'opacity 0.1s';
+                onoma.style.opacity = '1';
+                onoSpan.style.transition = 'transform 0.25s cubic-bezier(0.17,0.67,0.3,1.5)';
+                onoSpan.style.transform = 'rotate(-8deg) scale(1)';
+            }, 900);
+
+            // 1300ms — RRRAAASH some
+            setTimeout(() => {
+                onoSpan.style.transition = 'transform 0.3s ease-in, opacity 0.3s ease-in';
+                onoSpan.style.transform = 'rotate(-12deg) scale(2.5)';
+                onoma.style.opacity = '0';
+            }, 1300);
+
+            // 1400ms — páginas separam + fundo surge
+            setTimeout(() => {
+                pageLeft.style.transition  = 'transform 0.8s cubic-bezier(0.55,0,1,0.45)';
+                pageRight.style.transition = 'transform 0.8s cubic-bezier(0.55,0,1,0.45)';
+                pageLeft.style.transform   = 'translateX(-110%) rotate(-3deg)';
+                pageRight.style.transform  = 'translateX(110%) rotate(3deg)';
+
+                burnBg.style.opacity = '1';
+                kinetic.style.transition = 'opacity 0.5s';
+                kinetic.style.opacity = '0.6';
+                halftone.style.transition = 'opacity 0.5s';
+                halftone.style.opacity = '0.3';
+
+                setTimeout(() => { gosCtx.clearRect(0, 0, gosCanvas.width, gosCanvas.height); }, 400);
+
+                inks.forEach((ink, i) => {
+                    setTimeout(() => {
+                        ink.style.transition = 'opacity 0.6s ease-out';
+                        ink.style.opacity = '0.8';
+                    }, i * 150);
+                });
+
+                spawnFragments();
+            }, 1400);
+
+            // 2000ms — tremor forte
+            setTimeout(() => {
+                let n = 0;
+                const interval = setInterval(() => {
+                    body.style.transform = `translate(${rand(-6,6)}px,${rand(-6,6)}px)`;
+                    if (++n > 8) { clearInterval(interval); body.style.transform = ''; }
+                }, 50);
+            }, 2000);
+
+            // 2200ms — GAME OVER surge
+            setTimeout(() => {
+                goText.style.transition = 'opacity 0.3s';
+                goText.style.opacity = '1';
+                goText.style.pointerEvents = 'auto';
+
+                const title = goText.querySelector('.gos-title');
+                const bar   = goText.querySelector('.gos-bar');
+                const sub   = goText.querySelector('.gos-subtitle');
+                const btns  = goText.querySelector('.gos-btn-group');
+
+                // Title stamp
+                title.style.transition = 'transform 0.4s cubic-bezier(0.17,0.67,0.3,1.3), opacity 0.4s';
+                title.style.transform = 'scale(0.1) rotate(-15deg)';
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    title.style.transform = 'scale(1) rotate(0deg)';
+                    title.style.opacity = '1';
+                }));
+
+                setTimeout(() => {
+                    bar.style.transform = 'scaleX(0)'; bar.style.opacity = '0';
+                    bar.style.transition = 'transform 0.3s ease-out, opacity 0.3s';
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        bar.style.transform = 'scaleX(1)'; bar.style.opacity = '1';
+                    }));
+                }, 200);
+
+                setTimeout(() => {
+                    sub.style.transition = 'opacity 0.4s';
+                    requestAnimationFrame(() => requestAnimationFrame(() => { sub.style.opacity = '1'; }));
+                }, 400);
+
+                setTimeout(() => {
+                    btns.style.transition = 'transform 0.4s ease-out, opacity 0.4s';
+                    btns.style.transform = 'translateY(30px)'; btns.style.opacity = '0';
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        btns.style.transform = 'translateY(0)'; btns.style.opacity = '1';
+                    }));
+                }, 600);
+            }, 2200);
+        };
+    })();
+    </script>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>

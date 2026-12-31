@@ -1,0 +1,560 @@
+// ====================================
+// TochaHumana
+// ====================================
+
+export class TochaHumana extends Champion {
+    constructor(type, x, y, id, gameManagerInstance) {
+            // ✅ CHAMAR SUPER APENAS 1 VEZ - PRIMEIRA LINHA
+            super(type, x, y, id, gameManagerInstance);
+            
+            // Dados do campeão
+            const data = Champion.championData.tochahumana;
+            
+            if (!data) {
+                console.error('❌ Champion.championData.tochahumana não encontrado!');
+                return;
+            }
+            
+            // Sistema de munição (clusters de fogo)
+            this.currentFireClusters = data.maxFireClusters || 6;
+            this.lastClusterRegenTime = Date.now();
+            
+            // Habilidades
+            this.abilities = {
+                pyroPrison: {
+                    cooldown: data.pyroPrisonCooldown || 25000,
+                    lastUsed: 0,
+                    active: false,
+                    points: [],
+                    zone: null
+                },
+                fireSpin: {
+                    cooldown: data.fireSpinCooldown || 8000,
+                    lastUsed: 0,
+                    active: false,
+                    startTime: 0,
+                    lastTickTime: 0
+                },
+                fireWall: {
+                    cooldown: data.fireWallCooldown || 18000,
+                    lastUsed: 0,
+                    walls: []
+                }
+            };
+            
+            console.log('✅ TochaHumana criado com sucesso');
+        }
+
+    update(currentTime, deltaTime) {
+        // ✅ VALIDAÇÃO: Garantir que currentTime é um número
+        if (typeof currentTime !== 'number' || isNaN(currentTime)) {
+            console.warn('⚠️ TochaHumana.update: currentTime inválido:', currentTime);
+            currentTime = Date.now();
+        }
+        
+        super.update(currentTime, deltaTime);
+        
+        const data = Champion.championData.tochahumana;
+        if (!data) return;
+        
+        // Regenerar clusters
+        if (this.currentFireClusters < (data.maxFireClusters || 6)) {
+            const timeSinceRegen = currentTime - this.lastClusterRegenTime;
+            
+            if (timeSinceRegen >= (data.clusterRegenInterval || 333)) {
+                this.currentFireClusters++;
+                this.lastClusterRegenTime = currentTime;
+                
+                // Debug: mostrar regeneração
+                console.log('🔥 Cluster regenerado! Total:', this.currentFireClusters);
+            }
+        }
+        
+        // Atualizar Giro de Fogo
+        if (this.abilities.fireSpin.active) {
+            const elapsed = currentTime - this.abilities.fireSpin.startTime;
+            if (elapsed < (data.fireSpinDuration || 2000)) {
+                const timeSinceTick = currentTime - this.abilities.fireSpin.lastTickTime;
+                if (timeSinceTick >= (data.fireSpinTickRate || 250)) {
+                    this.doFireSpinDamage();
+                    this.abilities.fireSpin.lastTickTime = currentTime;
+                }
+            } else {
+                this.abilities.fireSpin.active = false;
+            }
+        }
+        
+        // Atualizar Pyro Prison
+        if (this.abilities.pyroPrison.zone) {
+            const elapsed = currentTime - this.abilities.pyroPrison.zone.startTime;
+            if (elapsed < (data.pyroPrisonDuration || 8000)) {
+                this.applyPyroPrisonDamage(deltaTime);
+            } else {
+                this.abilities.pyroPrison.zone = null;
+            }
+        }
+        
+        // Atualizar Muralhas
+        this.abilities.fireWall.walls = this.abilities.fireWall.walls.filter(wall => {
+            const elapsed = currentTime - wall.startTime;
+            if (elapsed < (data.fireWallDuration || 6000)) {
+                this.applyFireWallDamage(wall, deltaTime);
+                return true;
+            }
+            return false;
+        });
+    }
+
+
+    attack(currentTime) {
+        // ✅ VALIDAÇÃO: Garantir que currentTime é um número
+        if (typeof currentTime !== 'number' || isNaN(currentTime)) {
+            console.warn('⚠️ TochaHumana.attack: currentTime inválido:', currentTime);
+            currentTime = Date.now(); // Usa timestamp atual como fallback
+        }
+        
+        const data = Champion.championData.tochahumana;
+        const target = this.findNearestEnemy();
+        
+        if (!target) return;
+        
+        const dx = target.x - this.getCenterX();
+        const dy = target.y - this.getCenterY();
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance > this.alcance) return;
+        if (currentTime - this.lastAttackTime < this.cooldownBase) return;
+        if (this.currentFireClusters < 1) return;
+        
+        this.currentFireClusters--;
+        this.lastAttackTime = currentTime;
+        
+        const angle = Math.atan2(dy, dx);
+        
+        if (!this.gameManager) {
+            console.error('❌ TochaHumana: gameManager não existe');
+            return;
+        }
+        
+        const projectile = new FireClusterProjectile(
+            this.getCenterX(),
+            this.getCenterY(),
+            angle,
+            this.dano,
+            650,
+            this.gameManager
+        );
+        
+        if (this.gameManager.projectiles) {
+            this.gameManager.projectiles.push(projectile);
+        }
+    }
+
+
+    // ====================================
+    // HABILIDADE 1: PYRO PRISON
+    // ====================================
+    activatePyroPrison() {
+        const data = Champion.championData.tochahumana;
+        const now = Date.now();
+        
+        if (now - this.abilities.pyroPrison.lastUsed < (data.pyroPrisonCooldown || 25000)) {
+            const remaining = Math.ceil(((data.pyroPrisonCooldown || 25000) - (now - this.abilities.pyroPrison.lastUsed)) / 1000);
+            if (this.gameManager && this.gameManager.showUI) {
+                this.gameManager.showUI(`Pyro Prison: ${remaining}s`, 'warning');
+            }
+            return;
+        }
+        
+        this.abilities.pyroPrison.active = true;
+        this.abilities.pyroPrison.points = [];
+        if (this.gameManager && this.gameManager.showUI) {
+            this.gameManager.showUI('🔥 Pyro Prison: Marque 3-5 pontos no mapa', 'info');
+        }
+    }
+    
+    addPyroPrisonPoint(x, y) {
+        if (this.abilities.pyroPrison.points.length >= 5) {
+            this.createPyroPrisonZone();
+            return;
+        }
+        
+        this.abilities.pyroPrison.points.push({ x, y });
+        
+        if (this.abilities.pyroPrison.points.length >= 3) {
+            this.createPyroPrisonZone();
+        }
+    }
+    
+    createPyroPrisonZone() {
+        if (this.abilities.pyroPrison.points.length < 3) return;
+        
+        this.abilities.pyroPrison.zone = {
+            points: [...this.abilities.pyroPrison.points],
+            startTime: Date.now()
+        };
+        
+        this.abilities.pyroPrison.active = false;
+        this.abilities.pyroPrison.points = [];
+        this.abilities.pyroPrison.lastUsed = Date.now();
+        
+        if (this.gameManager && this.gameManager.showUI) {
+            this.gameManager.showUI('🔥 Pyro Prison ativada!', 'success');
+        }
+    }
+    
+    applyPyroPrisonDamage(deltaTime) {
+        const zone = this.abilities.pyroPrison.zone;
+        if (!this.gameManager || !this.gameManager.enemies) return;
+        
+        this.gameManager.enemies.forEach(enemy => {
+            if (this.isPointInPolygon(enemy.x, enemy.y, zone.points)) {
+                const damage = 15 * (deltaTime / 1000);
+                enemy.takeDamage(damage);
+            }
+        });
+    }
+    
+    isPointInPolygon(x, y, polygon) {
+        let inside = false;
+        for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+            const xi = polygon[i].x, yi = polygon[i].y;
+            const xj = polygon[j].x, yj = polygon[j].y;
+            const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+            if (intersect) inside = !inside;
+        }
+        return inside;
+    }
+    
+    // ====================================
+    // HABILIDADE 2: GIRO DE FOGO
+    // ====================================
+    activateFireSpin() {
+        const data = Champion.championData.tochahumana;
+        const now = Date.now();
+        
+        if (now - this.abilities.fireSpin.lastUsed < (data.fireSpinCooldown || 8000)) {
+            const remaining = Math.ceil(((data.fireSpinCooldown || 8000) - (now - this.abilities.fireSpin.lastUsed)) / 1000);
+            if (this.gameManager && this.gameManager.showUI) {
+                this.gameManager.showUI(`Giro de Fogo: ${remaining}s`, 'warning');
+            }
+            return;
+        }
+        
+        this.abilities.fireSpin.active = true;
+        this.abilities.fireSpin.startTime = now;
+        this.abilities.fireSpin.lastTickTime = now;
+        this.abilities.fireSpin.lastUsed = now;
+        
+        if (this.gameManager && this.gameManager.showUI) {
+            this.gameManager.showUI('🔥 Giro de Fogo ativado!', 'success');
+        }
+    }
+    
+    doFireSpinDamage() {
+        const data = Champion.championData.tochahumana;
+        if (!this.gameManager || !this.gameManager.enemies) return;
+        
+        this.gameManager.enemies.forEach(enemy => {
+            const dx = enemy.x - this.getCenterX();
+            const dy = enemy.y - this.getCenterY();
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance <= (data.fireSpinRadius || 110)) {
+                enemy.takeDamage(data.fireSpinDamage || 25);
+            }
+        });
+    }
+    
+    // ====================================
+    // HABILIDADE 3: MURALHA DE FOGO
+    // ====================================
+    activateFireWall() {
+        const data = Champion.championData.tochahumana;
+        const now = Date.now();
+        
+        if (now - this.abilities.fireWall.lastUsed < (data.fireWallCooldown || 18000)) {
+            const remaining = Math.ceil(((data.fireWallCooldown || 18000) - (now - this.abilities.fireWall.lastUsed)) / 1000);
+            if (this.gameManager && this.gameManager.showUI) {
+                this.gameManager.showUI(`Muralha: ${remaining}s`, 'warning');
+            }
+            return;
+        }
+        
+        const wall = {
+            x: this.x + this.width / 2 - (data.fireWallWidth || 200) / 2,
+            y: this.y,
+            width: data.fireWallWidth || 200,
+            height: data.fireWallHeight || 80,
+            startTime: now
+        };
+        
+        this.abilities.fireWall.walls.push(wall);
+        this.abilities.fireWall.lastUsed = now;
+        
+        if (this.gameManager && this.gameManager.showUI) {
+            this.gameManager.showUI('🔥 Muralha de Chamas criada!', 'success');
+        }
+    }
+    
+    applyFireWallDamage(wall, deltaTime) {
+        if (!this.gameManager || !this.gameManager.enemies) return;
+        
+        this.gameManager.enemies.forEach(enemy => {
+            const inWall = enemy.x >= wall.x && enemy.x <= wall.x + wall.width &&
+                          enemy.y >= wall.y && enemy.y <= wall.y + wall.height;
+            
+            if (inWall) {
+                const damage = 20 * (deltaTime / 1000);
+                enemy.takeDamage(damage);
+            }
+        });
+    }
+    
+    // ====================================
+    // DRAW - SEM CHAMAR SUPER
+    // ====================================
+    draw(ctx, isSelected) {
+        // Validações
+        if (!ctx || !this.x || !this.y || isNaN(this.x) || isNaN(this.y) || this.hp <= 0) {
+            return;
+        }
+        
+        // Garantir width e height
+        this.width = this.width || 50;
+        this.height = this.height || 50;
+        
+        const data = Champion.championData.tochahumana;
+        const centerX = this.x + this.width / 2;
+        const centerY = this.y + this.height / 2;
+        
+        ctx.save();
+        
+        // ====================================
+        // IMAGEM OU FALLBACK
+        // ====================================
+        if (this.image && this.image.complete && !this.image.isFallback) {
+            ctx.drawImage(this.image, this.x, this.y, this.width, this.height);
+        } else {
+            // Fallback: retângulo laranja com emoji de fogo
+            ctx.fillStyle = '#ff6600';
+            ctx.fillRect(this.x, this.y, this.width, this.height);
+            
+            // Emoji de fogo no centro
+            ctx.fillStyle = '#ff0000';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🔥', centerX, centerY);
+        }
+        
+        // ====================================
+        // BORDA SE SELECIONADO
+        // ====================================
+        if (isSelected) {
+            ctx.strokeStyle = 'cyan';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(this.x, this.y, this.width, this.height);
+            
+            // Círculo de alcance
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, this.alcance || 220, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        
+        // ====================================
+        // BARRA DE HP
+        // ====================================
+        const hpBarY = this.y - 8;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+        ctx.fillRect(this.x, hpBarY, this.width, 4);
+        
+        const hpPercent = Math.max(0, Math.min(1, this.hp / this.maxHp));
+        ctx.fillStyle = hpPercent > 0.5 ? '#00ff00' : (hpPercent > 0.25 ? '#ffff00' : '#ff0000');
+        ctx.fillRect(this.x, hpBarY, this.width * hpPercent, 4);
+        
+        // ====================================
+        // BARRA DE CLUSTERS (MUNIÇÃO)
+        // ====================================
+        const clusterBarY = this.y - 15;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+        ctx.fillRect(this.x, clusterBarY, 50, 5);
+        
+        const maxClusters = (data && data.maxFireClusters) ? data.maxFireClusters : 6;
+        const clusterWidth = 50 / maxClusters;
+        ctx.fillStyle = this.currentFireClusters <= 1 ? '#ff0000' : '#ff8800';
+        
+        for (let i = 0; i < this.currentFireClusters; i++) {
+            ctx.fillRect(this.x + i * clusterWidth, clusterBarY, clusterWidth - 1, 5);
+        }
+        
+        // Contador
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 10px Arial';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${this.currentFireClusters}/${maxClusters}`, this.x + this.width, clusterBarY - 2);
+        
+        ctx.restore();
+        
+        // ====================================
+        // PYRO PRISON - ZONA
+        // ====================================
+        if (this.abilities.pyroPrison.zone) {
+            const points = this.abilities.pyroPrison.zone.points;
+            ctx.save();
+            ctx.globalAlpha = 0.3;
+            ctx.fillStyle = 'orange';
+            ctx.strokeStyle = 'red';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+        
+        // ====================================
+        // PYRO PRISON - PONTOS DE MARCAÇÃO
+        // ====================================
+        if (this.abilities.pyroPrison.active && this.abilities.pyroPrison.points.length > 0) {
+            this.abilities.pyroPrison.points.forEach((point, i) => {
+                ctx.fillStyle = '#ff8800';
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, 7, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#ff0000';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(i + 1, point.x, point.y);
+            });
+        }
+        
+        // ====================================
+        // GIRO DE FOGO
+        // ====================================
+        if (this.abilities.fireSpin.active) {
+            const elapsed = Date.now() - this.abilities.fireSpin.startTime;
+            const duration = (data && data.fireSpinDuration) ? data.fireSpinDuration : 2000;
+            const progress = Math.min(1, elapsed / duration);
+            
+            ctx.save();
+            ctx.globalAlpha = 0.6 * (1 - progress);
+            ctx.strokeStyle = 'orange';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            const radius = (data && data.fireSpinRadius) ? data.fireSpinRadius : 110;
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+        
+        // ====================================
+        // MURALHAS DE FOGO
+        // ====================================
+        if (this.abilities.fireWall.walls.length > 0) {
+            this.abilities.fireWall.walls.forEach(wall => {
+                const elapsed = Date.now() - wall.startTime;
+                const duration = (data && data.fireWallDuration) ? data.fireWallDuration : 6000;
+                const progress = Math.min(1, elapsed / duration);
+                
+                ctx.save();
+                ctx.globalAlpha = 0.6 * (1 - progress);
+                ctx.fillStyle = '#ff8800';
+                ctx.fillRect(wall.x, wall.y, wall.width, wall.height);
+                ctx.strokeStyle = '#ff0000';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(wall.x, wall.y, wall.width, wall.height);
+                ctx.restore();
+            });
+        }
+    }
+    
+    findNearestEnemy() {
+        if (!this.gameManager || !this.gameManager.enemies) return null;
+        
+        let nearest = null;
+        let minDist = Infinity;
+        
+        this.gameManager.enemies.forEach(enemy => {
+            const dx = enemy.x - this.getCenterX();
+            const dy = enemy.y - this.getCenterY();
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            
+            if (dist < minDist) {
+                minDist = dist;
+                nearest = enemy;
+            }
+        });
+        
+        return nearest;
+    }
+}
+
+Champion.championData = {
+    tochahumana: {
+    icon: './assets_img/tochahumana.png',
+    imagePath: './assets_img/tochahumana.png',
+    poder: 'Cluster de Fogo: ataque rápido com 6 cargas. Pyro Prison: zona customizável. Giro de Fogo: área 360°. Muralha de Chamas: barreira de fogo.',
+    custo: 350,
+    hp: 220,
+    dano: 18, // Dano por bola de fogo
+    alcance: 220,
+    cooldownBase: 600, // Tempo base entre disparos
+    width: 50,
+    height: 50,
+    
+    // ðŸ"¥ CLUSTER DE FOGO (Ataque Principal)
+    maxFireClusters: 6, // Total de aglomerados de fogo disponíveis
+    clusterRegenTime: 2000, // 2 segundos para regenerar de 0 a 6 completos
+    clusterRegenInterval: 333, // 2000ms / 6 = ~333ms por cluster individual
+    clustersPerShot: 1, // Consome 1 cluster por disparo
+    clusterSpread: 0.25, // Dispersão das bolas de fogo (radianos)
+    clusterProjectileSpeed: 650, // Velocidade dos projéteis de fogo
+    clusterCenterDamageMultiplier: 1.0, // Dano total no centro do cone
+    clusterEdgeDamageMultiplier: 0.6, // 60% do dano nas bordas do cone
+    clusterShortRangeDamageBonus: 1.3, // +30% de dano em distância curta
+    clusterMediumRangeDamageBonus: 1.0, // Dano normal em distância média
+    clusterShortRangeThreshold: 120, // Distância considerada "curta" em pixels
+    clusterSlowdownFactor: 0.7, // Reduz velocidade de ataque para 70% quando clusters zerados
+    
+    // ðŸ"¥ HABILIDADE 1: PYRO PRISON (Tecla 1)
+    pyroPrisonCooldown: 25000, // 25 segundos de cooldown
+    pyroPrisonMaxPoints: 5, // Máximo de pontos que podem ser marcados
+    pyroPrisonDamagePerSecond: 15, // Dano por segundo dentro da zona
+    pyroPrisonDuration: 8000, // 8 segundos de duração da zona
+    pyroPrisonHighDamageThreshold: 80, // Distância entre pontos para considerar "próximo"
+    pyroPrisonLowDamageThreshold: 150, // Distância entre pontos para considerar "distante"
+    pyroPrisonHighDamageMultiplier: 1.5, // 50% mais dano quando pontos próximos
+    pyroPrisonLowDamageMultiplier: 0.7, // 30% menos dano quando pontos distantes
+    
+    // ðŸ"¥ HABILIDADE 2: GIRO DE FOGO (Tecla 2)
+    fireSpinCooldown: 8000, // 8 segundos de cooldown
+    fireSpinDuration: 2000, // 2 segundos girando
+    fireSpinRadius: 110, // Alcance do giro em pixels
+    fireSpinDamage: 25, // Dano por tick
+    fireSpinTickRate: 250, // Dá dano a cada 250ms (4 ticks totais em 2s)
+    fireSpinKnockback: 30, // Pixels de empurrão nos inimigos
+    
+    // ðŸ"¥ HABILIDADE 3: MURALHA DE CHAMAS (Tecla 3)
+    fireWallCooldown: 18000, // 18 segundos de cooldown
+    fireWallDuration: 6000, // 6 segundos de duração
+    fireWallWidth: 200, // Largura da muralha em pixels
+    fireWallHeight: 80, // Altura da muralha em pixels
+    fireWallDamage: 20, // Dano por segundo ao passar pela muralha
+    fireWallSlowFactor: 0.4, // Reduz velocidade em 60% (velocidade = 40%)
+    fireWallSlowDuration: 2000, // Slow dura 2s após sair da muralha
+    },
+
+};

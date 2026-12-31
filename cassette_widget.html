@@ -1,0 +1,613 @@
+<!--
+═══════════════════════════════════════════════════════════
+  FITA CASSETE REALISTA — SCOTCH XS I
+  Cole o <style> no seu style.css (ou no <head>)
+  Cole o HTML onde está o .cassette-player atual
+  Cole o <script> antes de </body>
+═══════════════════════════════════════════════════════════
+-->
+
+<!-- ═══ DEMO WRAPPER (remova ao integrar) ═══ -->
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<style>body{background:#1a1a1a;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;font-family:Arial,sans-serif;}</style>
+</head><body>
+<!-- ═══ FIM DEMO WRAPPER ═══ -->
+
+<!-- ╔══════════════════════════════════════════╗
+     ║  COLE ESTE BLOCO NO SEU index.html       ║
+     ║  substituindo o .pm-cassete-widget atual ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="vhs-deck">
+
+    <!-- CABEÇALHO DO DECK -->
+    <div class="vhs-deck-top">
+        <div class="vhs-deck-corner-screw vhs-tl"></div>
+        <div class="vhs-deck-corner-screw vhs-tr"></div>
+        <div class="vhs-deck-slot-indicator">A</div>
+        <div class="vhs-deck-title-display">MARVEL CONQUEST &nbsp;–&nbsp; SOUNDTRACK</div>
+    </div>
+
+    <!-- CORPO DA FITA -->
+    <div class="vhs-cassette-body">
+        <!-- parafusos dos cantos -->
+        <div class="vhs-screw vhs-s1"></div>
+        <div class="vhs-screw vhs-s2"></div>
+        <div class="vhs-screw vhs-s3"></div>
+        <div class="vhs-screw vhs-s4"></div>
+
+        <!-- LABEL SCOTCH XS I -->
+        <div class="vhs-label">
+            <div class="vhs-label-gold-bar">
+                <div class="vhs-label-red-stripe">
+                    <span class="vhs-scotch-year">1982</span>
+                    <span class="vhs-scotch-brand">Scotch</span>
+                </div>
+                <div class="vhs-label-model">
+                    <span class="vhs-xs">XS I</span>
+                    <div class="vhs-label-specs">
+                        <span>Normal Bias</span>
+                        <span>120μs EQ</span>
+                    </div>
+                    <span class="vhs-duration">90</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- JANELA COM ROLOS -->
+        <div class="vhs-window">
+            <!-- fita de passagem -->
+            <div class="vhs-tape-guide vhs-guide-left"></div>
+            <div class="vhs-tape-guide vhs-guide-right"></div>
+            <div class="vhs-tape-strip"></div>
+
+            <!-- ROLO ESQUERDO -->
+            <div class="vhs-reel vhs-reel-left" id="pmLeftReel">
+                <div class="vhs-reel-outer">
+                    <div class="vhs-reel-spoke vhs-spoke-1"></div>
+                    <div class="vhs-reel-spoke vhs-spoke-2"></div>
+                    <div class="vhs-reel-spoke vhs-spoke-3"></div>
+                    <div class="vhs-reel-hub"></div>
+                </div>
+            </div>
+
+            <!-- ROLO DIREITO -->
+            <div class="vhs-reel vhs-reel-right" id="pmRightReel">
+                <div class="vhs-reel-outer">
+                    <div class="vhs-reel-spoke vhs-spoke-1"></div>
+                    <div class="vhs-reel-spoke vhs-spoke-2"></div>
+                    <div class="vhs-reel-spoke vhs-spoke-3"></div>
+                    <div class="vhs-reel-hub"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- cabeça de leitura -->
+        <div class="vhs-head-slot">
+            <div class="vhs-head-bar"></div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE BOTÕES -->
+    <div class="vhs-btn-panel">
+        <div class="vhs-btn-group">
+            <button class="vhs-btn" id="vhsRewindBtn" title="Rebobinar">
+                <span class="vhs-btn-icon">⏪</span>
+                <span class="vhs-btn-label">REWIND</span>
+            </button>
+            <button class="vhs-btn vhs-btn-play" id="vhsPlayBtn" title="Play">
+                <span class="vhs-btn-icon">▶</span>
+                <span class="vhs-btn-label">PLAY</span>
+            </button>
+            <button class="vhs-btn" id="vhsPauseBtn" title="Pause">
+                <span class="vhs-btn-icon">⏸</span>
+                <span class="vhs-btn-label">PAUSE</span>
+            </button>
+            <button class="vhs-btn vhs-btn-stop" id="vhsStopBtn" title="Stop">
+                <span class="vhs-btn-icon">⏹</span>
+                <span class="vhs-btn-label">STOP</span>
+            </button>
+            <button class="vhs-btn" id="vhsFwdBtn" title="Avançar">
+                <span class="vhs-btn-icon">⏩</span>
+                <span class="vhs-btn-label">FAST FORWARD</span>
+            </button>
+            <button class="vhs-btn" id="vhsPrevBtn" title="Anterior">
+                <span class="vhs-btn-icon">⏮</span>
+                <span class="vhs-btn-label">PREVIOUS</span>
+            </button>
+            <button class="vhs-btn" id="vhsNextBtn" title="Próxima">
+                <span class="vhs-btn-icon">⏭</span>
+                <span class="vhs-btn-label">NEXT</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- BARRA DE INFO (opcional) -->
+    <div class="vhs-info-bar">
+        <span class="vhs-info-track" id="pmCurrentTrackName">♪ Nenhuma faixa tocando</span>
+        <button class="vhs-info-open" data-action="music">☰ PLAYER COMPLETO</button>
+    </div>
+
+</div><!-- /vhs-deck -->
+
+
+<!-- ╔══════════════════════════════════════════╗
+     ║  COLE ESTE <style> NO SEU style.css      ║
+     ║  (ou no <head> dentro de <style>)        ║
+     ╚══════════════════════════════════════════╝ -->
+<style>
+/* ─── DECK EXTERNO (moldura metálica) ─── */
+.vhs-deck {
+    width: 100%;
+    max-width: 460px;
+    background:
+        linear-gradient(180deg,
+            #5a5a5a 0%, #3d3d3d 8%,
+            #2e2e2e 15%, #333 85%,
+            #444 92%, #555 100%
+        );
+    border-radius: 10px 10px 6px 6px;
+    border: 2px solid #666;
+    box-shadow:
+        0 0 0 1px #222,
+        4px 4px 12px rgba(0,0,0,0.9),
+        inset 0 1px 0 rgba(255,255,255,0.12),
+        inset 0 -2px 4px rgba(0,0,0,0.5);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* ─── TOPO DO DECK ─── */
+.vhs-deck-top {
+    background: linear-gradient(180deg, #4a4a4a, #383838);
+    border-bottom: 2px solid #222;
+    padding: 6px 16px;
+    display: flex; align-items: center; gap: 10px;
+    position: relative;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.vhs-deck-corner-screw {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #888, #333);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+.vhs-tl { margin-right: auto; }
+.vhs-tr { margin-left: auto; }
+.vhs-deck-slot-indicator {
+    position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+    font-size: 0.75rem; font-weight: 900; color: #bbb; letter-spacing: 1px;
+    font-family: 'Impact','Arial',cursive;
+}
+.vhs-deck-title-display {
+    flex: 1; text-align: center;
+    font-family: 'Courier New', monospace; font-size: 0.65rem; letter-spacing: 3px;
+    color: #ccc; text-transform: uppercase;
+}
+
+/* ─── CORPO DA FITA ─── */
+.vhs-cassette-body {
+    background:
+        linear-gradient(180deg,
+            #4a4a4a 0%, #3a3a3a 5%,
+            #2a2a2a 15%, #252525 80%,
+            #333 95%, #3d3d3d 100%
+        );
+    margin: 0;
+    padding: 14px 18px 10px;
+    position: relative;
+    border-bottom: 2px solid #1a1a1a;
+}
+
+/* parafusos dos cantos */
+.vhs-screw {
+    position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #777, #2a2a2a);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
+    z-index: 10;
+}
+.vhs-screw::after {
+    content: ''; position: absolute; inset: 3px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,0.06);
+}
+.vhs-s1 { top: 8px;  left: 10px; }
+.vhs-s2 { top: 8px;  right: 10px; }
+.vhs-s3 { bottom: 8px; left: 10px; }
+.vhs-s4 { bottom: 8px; right: 10px; }
+
+/* ─── LABEL SCOTCH XS I ─── */
+.vhs-label {
+    margin: 0 auto 8px;
+    width: 88%;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.8),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    border: 1px solid #1a1a1a;
+}
+.vhs-label-gold-bar {
+    background:
+        linear-gradient(180deg,
+            #d4a84b 0%,
+            #b8862a 20%,
+            #c9982f 40%,
+            #a06820 55%,
+            #8a5515 65%,
+            #7a4a10 75%,
+            #8a5515 85%,
+            #b8802a 95%,
+            #c4902e 100%
+        );
+    padding: 3px 0 0;
+    position: relative;
+}
+/* listra vermelha com "Scotch" */
+.vhs-label-red-stripe {
+    background: linear-gradient(90deg, #8b0000 0%, #cc0000 30%, #aa0000 60%, #880000 100%);
+    padding: 3px 10px 3px 12px;
+    display: flex; align-items: baseline; gap: 4px;
+    position: relative;
+}
+.vhs-label-red-stripe::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 0; height: 0;
+    border-top: 22px solid transparent;
+    border-left: 14px solid #7a4a10;
+}
+.vhs-scotch-year {
+    font-family: 'Arial Narrow','Arial',sans-serif;
+    font-size: 0.55rem; font-weight: 900; color: rgba(255,220,180,0.7);
+    letter-spacing: 1px; flex-shrink: 0;
+}
+.vhs-scotch-brand {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem; font-weight: 900; font-style: italic;
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.6), -1px -1px 0 rgba(0,0,0,0.4);
+    line-height: 1; letter-spacing: -1px;
+}
+/* linha inferior do label: XS I + specs + 90 */
+.vhs-label-model {
+    background: linear-gradient(180deg, #c4922c, #a07020);
+    padding: 2px 10px 4px 12px;
+    display: flex; align-items: center; gap: 6px;
+}
+.vhs-xs {
+    font-family: 'Impact','Arial Narrow','Arial',cursive;
+    font-size: 1.2rem; font-weight: 900; color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+    letter-spacing: 2px; line-height: 1;
+}
+.vhs-label-specs {
+    display: flex; flex-direction: column; gap: 0; flex: 1;
+    font-family: 'Arial Narrow','Arial',sans-serif; font-size: 0.48rem;
+    color: rgba(255,240,200,0.8); line-height: 1.2;
+}
+.vhs-duration {
+    font-family: 'Impact','Arial Narrow','Arial',cursive;
+    font-size: 1.6rem; font-weight: 900; color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5); line-height: 1;
+    margin-left: auto;
+}
+
+/* ─── JANELA DOS ROLOS ─── */
+.vhs-window {
+    width: 90%; margin: 0 auto;
+    height: 100px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(80,60,40,0.5) 0%, transparent 70%),
+        linear-gradient(180deg, #1a1200, #0d0900);
+    border-radius: 8px;
+    border: 2px solid #555;
+    box-shadow:
+        inset 0 3px 12px rgba(0,0,0,0.9),
+        inset 0 0 0 1px rgba(0,0,0,0.5),
+        0 2px 4px rgba(255,255,255,0.04);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 8px 20px;
+    overflow: hidden;
+}
+
+/* fita passando pelo centro */
+.vhs-tape-strip {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45%; height: 6px;
+    background: linear-gradient(180deg,
+        rgba(80,50,20,0.3) 0%,
+        rgba(140,90,30,0.8) 40%,
+        rgba(100,65,20,0.6) 60%,
+        rgba(60,40,10,0.4) 100%
+    );
+    border-radius: 1px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+.vhs-tape-guide {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 20px;
+    background: linear-gradient(180deg, #666, #444);
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+.vhs-guide-left  { left: 28%; }
+.vhs-guide-right { right: 28%; }
+
+/* ─── ROLO ─── */
+.vhs-reel {
+    width: 72px; height: 72px;
+    position: relative; flex-shrink: 0;
+}
+.vhs-reel-outer {
+    width: 100%; height: 100%; border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 35%, #555 0%, #2a2a2a 50%, #111 100%);
+    border: 2px solid #444;
+    box-shadow:
+        0 3px 8px rgba(0,0,0,0.9),
+        inset 0 1px 3px rgba(255,255,255,0.08),
+        inset 0 0 0 3px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+}
+/* spokes (raios do rolo) */
+.vhs-reel-spoke {
+    position: absolute; top: 50%; left: 50%;
+    width: 48%; height: 5px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    transform-origin: 0 50%;
+    border-radius: 2px;
+}
+.vhs-spoke-1 { transform: translateY(-50%) rotate(0deg);   }
+.vhs-spoke-2 { transform: translateY(-50%) rotate(120deg); }
+.vhs-spoke-3 { transform: translateY(-50%) rotate(240deg); }
+/* hub central */
+.vhs-reel-hub {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #777, #333);
+    border: 2px solid #222;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 2px rgba(255,255,255,0.06);
+}
+/* furo central do hub */
+.vhs-reel-hub::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #111;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,1);
+}
+
+/* ANIMAÇÃO GIRANDO */
+@keyframes vhs-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+.vhs-reel.playing .vhs-reel-outer {
+    animation: vhs-spin 1.8s linear infinite;
+}
+.vhs-reel-right.playing .vhs-reel-outer {
+    animation: vhs-spin 2.2s linear infinite;
+}
+
+/* ─── CABEÇA DE LEITURA ─── */
+.vhs-head-slot {
+    margin: 6px auto 0;
+    width: 70%; display: flex; justify-content: center;
+}
+.vhs-head-bar {
+    width: 50px; height: 7px;
+    background: linear-gradient(90deg, #555, #999, #ccc, #999, #555);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* ─── PAINEL DE BOTÕES ─── */
+.vhs-btn-panel {
+    background: linear-gradient(180deg, #2a2a2a, #222);
+    border-top: 2px solid #1a1a1a;
+    padding: 8px 12px 6px;
+}
+.vhs-btn-group {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 4px;
+}
+
+.vhs-btn {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px;
+    padding: 8px 4px 5px;
+    background:
+        linear-gradient(180deg,
+            #555 0%, #444 20%,
+            #3a3a3a 50%, #333 80%,
+            #3d3d3d 100%
+        );
+    border: 1px solid #222;
+    border-top: 2px solid #666;
+    border-radius: 4px 4px 2px 2px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.06s;
+    box-shadow:
+        0 3px 0 #111,
+        0 4px 6px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+    min-width: 0;
+}
+.vhs-btn:hover {
+    filter: brightness(1.18);
+}
+.vhs-btn:active, .vhs-btn.pressed {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #111, 0 1px 3px rgba(0,0,0,0.7), inset 0 2px 4px rgba(0,0,0,0.5);
+    border-top-color: #444;
+    filter: brightness(0.9);
+}
+.vhs-btn.active-play {
+    background: linear-gradient(180deg, #3a5a3a, #2a4a2a);
+    border-top-color: #4a8a4a;
+    box-shadow: 0 3px 0 #111, 0 0 8px rgba(0,200,0,0.3), inset 0 1px 0 rgba(100,255,100,0.1);
+}
+
+.vhs-btn-icon {
+    font-size: 1rem; line-height: 1; color: #ddd;
+    display: block;
+}
+.vhs-btn-label {
+    font-family: Arial, sans-serif; font-size: 0.38rem;
+    letter-spacing: 0.5px; color: #888; text-transform: uppercase;
+    white-space: nowrap; display: block;
+    font-weight: 700;
+}
+
+/* ─── BARRA DE INFO ─── */
+.vhs-info-bar {
+    background: linear-gradient(180deg, #1e1e1e, #181818);
+    border-top: 1px solid #111;
+    padding: 5px 12px;
+    display: flex; align-items: center; gap: 8px;
+}
+.vhs-info-track {
+    flex: 1; font-family: 'Courier New', monospace; font-size: 0.58rem;
+    color: #cc88ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: 1px;
+}
+.vhs-info-open {
+    font-family: 'Impact','Arial',cursive; font-size: 0.55rem; letter-spacing: 1px;
+    color: rgba(255,200,0,0.65); background: rgba(255,150,0,0.08);
+    border: 1px solid rgba(255,180,0,0.2); border-radius: 2px;
+    padding: 3px 8px; cursor: pointer; white-space: nowrap;
+    transition: all 0.15s; text-transform: uppercase;
+}
+.vhs-info-open:hover { color: #ffd700; border-color: rgba(255,215,0,0.5); background: rgba(255,180,0,0.15); }
+</style>
+
+
+<!-- ╔══════════════════════════════════════════╗
+     ║  COLE ESTE <script> ANTES DE </body>     ║
+     ╚══════════════════════════════════════════╝ -->
+<script>
+(function() {
+    // ── Referências ──
+    const audio       = () => document.getElementById('gameAudio');
+    const leftReel    = () => document.getElementById('leftReel');
+    const rightReel   = () => document.getElementById('rightReel');
+    const pmLeft      = () => document.getElementById('pmLeftReel');
+    const pmRight     = () => document.getElementById('pmRightReel');
+    const trackName   = () => document.getElementById('currentTrackName');
+    const pmTrack     = () => document.getElementById('pmCurrentTrackName');
+    const playPauseBtn= () => document.getElementById('playPauseBtn');
+
+    // ── Botões VHS ──
+    const vhsPlay  = document.getElementById('vhsPlayBtn');
+    const vhsPause = document.getElementById('vhsPauseBtn');
+    const vhsStop  = document.getElementById('vhsStopBtn');
+    const vhsRew   = document.getElementById('vhsRewindBtn');
+    const vhsFwd   = document.getElementById('vhsFwdBtn');
+    const vhsPrev  = document.getElementById('vhsPrevBtn');
+    const vhsNext  = document.getElementById('vhsNextBtn');
+
+    function pressAnim(btn) {
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 150);
+    }
+
+    function setPlaying(playing) {
+        [pmLeft(), pmRight()].forEach(r => {
+            if (!r) return;
+            r.classList.toggle('playing', playing);
+        });
+        if (vhsPlay) vhsPlay.classList.toggle('active-play', playing);
+    }
+
+    // Play
+    if (vhsPlay) vhsPlay.addEventListener('click', () => {
+        pressAnim(vhsPlay);
+        const a = audio();
+        const ppBtn = playPauseBtn();
+        if (a) {
+            if (a.paused) { a.play().catch(()=>{}); setPlaying(true); }
+            else          { a.pause();               setPlaying(false); }
+        } else if (ppBtn) ppBtn.click();
+    });
+
+    // Pause
+    if (vhsPause) vhsPause.addEventListener('click', () => {
+        pressAnim(vhsPause);
+        const a = audio();
+        if (a && !a.paused) { a.pause(); setPlaying(false); }
+    });
+
+    // Stop
+    if (vhsStop) vhsStop.addEventListener('click', () => {
+        pressAnim(vhsStop);
+        const a = audio();
+        if (a) { a.pause(); a.currentTime = 0; setPlaying(false); }
+    });
+
+    // Rewind (volta 10s)
+    if (vhsRew) vhsRew.addEventListener('click', () => {
+        pressAnim(vhsRew);
+        const a = audio();
+        if (a) { a.currentTime = Math.max(0, a.currentTime - 10); }
+    });
+
+    // Fast Forward (avança 10s)
+    if (vhsFwd) vhsFwd.addEventListener('click', () => {
+        pressAnim(vhsFwd);
+        const a = audio();
+        if (a) { a.currentTime = Math.min(a.duration || 0, a.currentTime + 10); }
+    });
+
+    // Previous — usa botão original do musicPlayer
+    if (vhsPrev) vhsPrev.addEventListener('click', () => {
+        pressAnim(vhsPrev);
+        const btn = document.getElementById('prevBtn');
+        if (btn) btn.click();
+    });
+
+    // Next — usa botão original do musicPlayer
+    if (vhsNext) vhsNext.addEventListener('click', () => {
+        pressAnim(vhsNext);
+        const btn = document.getElementById('nextBtn');
+        if (btn) btn.click();
+    });
+
+    // Botão "abrir player completo"
+    document.querySelectorAll('[data-action="music"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (window.pauseMenu) window.pauseMenu.showPanel('music');
+        });
+    });
+
+    // ── Sincroniza estado com o musicPlayer original ──
+    function sync() {
+        // Nome da faixa
+        const tn = trackName();
+        const pt = pmTrack();
+        if (tn && pt && pt.textContent !== tn.textContent) {
+            pt.textContent = tn.textContent;
+        }
+        // Rolos girando
+        const a = audio();
+        const playing = a ? !a.paused : false;
+        setPlaying(playing);
+    }
+    setInterval(sync, 400);
+
+    // Quando o audio dispara eventos
+    document.addEventListener('DOMContentLoaded', () => {
+        const a = audio();
+        if (!a) return;
+        a.addEventListener('play',  () => setPlaying(true));
+        a.addEventListener('pause', () => setPlaying(false));
+        a.addEventListener('ended', () => setPlaying(false));
+    });
+})();
+</script>
+
+</body></html>

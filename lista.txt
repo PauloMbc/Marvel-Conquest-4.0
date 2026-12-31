@@ -1,0 +1,468 @@
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\.vscode
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\backup
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\big_bad.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\black_widow.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\broken-glass-effect-on-click-webgl.zip
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\cassette_widget.html
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\champions.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\champion_lock_system.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\characterReactions.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\commander_system.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Desing hall
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\effects.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\enemies.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\executors.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\index.html
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\index1.html
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\itensxferramentas.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\lista.txt
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\main.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\main1.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\mdoa
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\musicPlayer.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\oldcharacterReactions.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\projectiles.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\scene-js-examples-broken-glass-effect.zip
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\soundManager.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\style.css
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\tocha humano old
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\villainDatabase.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\zchampionsoldemma.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\.vscode\launch.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\.vscode\settings.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\1000199885.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\20251102_2108_image.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\5ecc78b96778a2ce7c205faad05db794.png.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Abomination.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\agent13.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Baron_Zemo.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Baron_Zemo.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Baron_Zemo1.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\beta_ray_bill.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\beta_ray_bill.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\black.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\black_widow.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Captain_America.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Captain_Marvel.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Captain_Marvel.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Clone_Jean_Grey.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\coulson.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Doom_Bot_2099.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\dora_milaje1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\dora_milaje2.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\dora_milaje3.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\dora_milaje4.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\dora_milaje5.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Drone.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Emma_Frost.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Emma_Frost.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Emma_Frost1.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\enchantress.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Escudo_Capit∆o.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Escudo_USAgent.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\executor.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\gambit.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Gaviao_Arqueiro.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Gemini_Generated_Image_5mo1ri5mo1ri5mo1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Ghost.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Ghost_05.webp.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\ghost_rider.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\grandmaster.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Gwenpool.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\heimdall.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\heimdall.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\herbie.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\herbie_primeira_aparicao.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_Abomination.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_bill.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_capit∆_marvel.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_captain_america.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_dentes_de_sabre.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_doom_2099.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_emma.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_Gambit.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_gavi∆o_arqueiro.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_iron_man.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_jean_grey.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_karolina_dean.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_lider.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_loki.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_MadThinker.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_misterio.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_molde_mestre.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_nick_fury.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_noturno.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_Quarteto_Fantastico.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_red_hulk.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_thor.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_ultron.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_Ultron_infinity.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_usa_agent.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_wanda.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Hq_zemo.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\HydraBob.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\ice_cube.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Infinity_Ultron.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Infinity_Ultron.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\invisible_woman.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\invisible_woman1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\invisible_woman2.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Iron_Man.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\JeanGrey.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\JeanGrey.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\karolina_dean.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Lady_loki.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\lady_sif.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Leader.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Leader.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Loki.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Loki.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Loki_JacarÇ.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Loki_Nordico.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Loki_Venom.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\MadThinker.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\MadThinker.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Magneto.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\maria_hill.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\minutes.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\minutes1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Mjolnir-removebg-preview.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Mjolnir.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\mobius.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\mockingbird.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\molde_mestre.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Monster.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\mysterio.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\mystery_executor.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Nick_Fury.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Nick_Fury.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Nick_Furyai.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Nick_Fury_ai.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Noturno.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Noturno.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\pantera_negra.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\pngwing.com (8).png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\pngwing.com.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\punisher.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\radioactive_man.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Raptor.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Raptor.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Red_Hulk.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Rei_Loki.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Sabretooth.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Sabretooth.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sage.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\scarlett_dynamo.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\ScarletWitch_13.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Scarlet_Witch.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Scarlet_Witch.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sentinel_adaptoid.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sentinel_cannonball.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sentinel_energy.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\shop
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\ShouLao.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\SilverSamurai.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sokovian_rifle.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sokovian_shield.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\sokovian_tactical.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\stormbreaker.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\strucker.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Thor.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Thor_icon.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\tiger_spectro.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\tochahumana.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\tochahumana_icon.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Ultron.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\Ultron.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\unnamed-removebg-preview.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\USAgent.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\valentina.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\WhiteWidow.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\baronzemo_background.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\beta_ray_bill_background.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\gambit_bg.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\hawkeye_bg.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\heimdall_background.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\herbie__bg.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\ironman__bg.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\karolina_dean.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\magneto__bg.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\thor_background.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\background\wanda_background.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\baronzemo_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\betaraybill_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\captainamerica_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\emmafrost_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\gambit_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\hawkeye_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\heimdall_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\herbie_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\invisiblewoman_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\invisiblewoman_char1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\invisiblewoman_char2.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\ironman_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\karolinadean_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\magneto_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\thor_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\characters\wanda_char.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\betaraybill_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\captainamerica_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\emmafrost_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\gambit_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\gosth_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\hawkeye_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\heimdall_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\herbie_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\invisiblewoman_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\Ironman_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\Ironman_logo1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\karolinadean1_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\karolinadean_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\magneto_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\thor_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\logos\wanda_logo.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\shop\manopla.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\shop\nulificador.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\shop\primeiraHqMarvel.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\assets_img\shop\TochaHumana.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar10.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar11.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar12.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar13.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar14.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar15.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar2.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar3.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar4.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar5.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar6.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar7.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar8.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\avatar9.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\olympus_hall.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\avatar\opening_bg.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\backup\index.html
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\backup\main.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\backup\style.css
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Desing hall\index.html
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Desing hall\main.js
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Desing hall\style.css
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\1000199885.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\5ecc78b96778a2ce7c205faad05db794.png.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\81a2684e-384f-46ac-9725-a5a0f4f23e2b.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\album.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\album.xcf
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\bbca84f3c9032ac5719462fd53e0707e.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\D_NQ_NP_674517-MLB46317231053_062021-O-removebg-preview.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\D_NQ_NP_674517-MLB46317231053_062021-O.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\eba6d262-9e69-4011-9750-80424cb537d9.jfif
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\emma frost.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\emma frost1.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_HumanTorchFirstStepsFlameOn.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_HumanTorchFirstStepsFlameOn.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_InvisibleWomanFirstStepsInvincible.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_InvisibleWomanFirstStepsInvincible.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_MisterFantasticHello.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_MisterFantasticHello.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_TheThingFirstStepsClobberin.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Emotes_TheThingFirstStepsClobberin.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\f5c6ffb8d14e5a423862d5477f6e9170.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_18oeri18oeri18oe.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_1umdvy1umdvy1umd.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_4t9adu4t9adu4t9a.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_5mo1ri5mo1ri5mo1.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_5w7x7v5w7x7v5w7x.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_7xzyuh7xzyuh7xzy.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_9mbfnt9mbfnt9mbf.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_9p5lex9p5lex9p5l.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_c03xnac03xnac03x.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_gjzcgrgjzcgrgjzc.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_jwl2hmjwl2hmjwl2.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_l3dbhrl3dbhrl3db.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_nzo35dnzo35dnzo3.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_pn8fxcpn8fxcpn8f.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_qr7yxyqr7yxyqr7y.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_rumrkcrumrkcrumr.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_ul8vcjul8vcjul8v.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_wimwz5wimwz5wimw.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_yy2jfiyy2jfiyy2j.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\Gemini_Generated_Image_zieb3wzieb3wzieb.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\invisible-woman_-unseen-force-_-character-reveal-_-marvel-rivals-0-6-screenshot.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\karolina-dean-nicos-gg-v0-96vw6mric84d1.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\manopla-do-infinito-o-que-e-como-feita-e-curiosidades.webp
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\rut8a1ndgwc61.png
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\unnamed (1).jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\unnamed (2).jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\unnamed (3).jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\Outras imagens\unnamed.jpg
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\profiles.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784081230080_bskoyn.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784081348822_nv6mzd.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784081405835_iiddd3.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784081806065_ybgejp.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784251315041_lavw8r.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784252276044_edbclc.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784252300336_y1sn9b.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784313915902_8gtk5j.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784322637819_gycr6x.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1784322966756_nhlt2p.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\p_1786136215104_qne2qf.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\savegame
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\savegame\profiles.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\save game\savegame\savegame\p_1784338822643_rbo4xv.json
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\boss_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\captainamerica
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\emmafrost
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ironman
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\karolinadean
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\loki
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\magneto
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Marvel Rivals - All Ultimate Voice Lines & Animations (Season 4) - Sennary (youtube).mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\menu
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nick_fury_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\sounds.vpj
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\sounds_backup.vpj
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\thor
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\voices
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Voz nick.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Voz nick.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\wanda
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\YTDown.com_YouTube_Nick-Fury-Havia-Uma-Ideia-Iniciativa-Vin_Media_BRYDXvI2v6w_009_128k.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\YTDown.com_YouTube_Nick-Fury-Havia-Uma-Ideia-Iniciativa-Vin_Media_BRYDXvI2v6w_009_128k~1.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-27 13-27-36.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-27 13-37-24.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\Comandozemo.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\Comandozemo.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\mestresdomal.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\ordemfantasma.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\ordemfantasma.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\baronzemo\soldados.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\captainamerica\assemble.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\captainamerica\assemble.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\captainamerica\left_wing.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\captainamerica\left_wing.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\emmafrost\diamond_form.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\emmafrost\Ju°zo_de_Diamante.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\emmafrost\mind_control.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\baronzemo.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\baronzemo_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\bill_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\blackwidow_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainamerica_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainamerica_theme.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainmarvel_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainmarvel_theme1.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainmarvel_theme1.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainmarvel_theme2.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\captainmarvel_theme2.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\emmafrost_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\gambit_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\gwenpool_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\hawkeye_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\heimdall_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\herbie_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\infinityultron_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\invisiblewoman_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\ironman_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\ironman_theme.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\jeangrey_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\karolinadean_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\karolinadean_theme.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\loki_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\loki_theme.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\magneto_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\nick_fury_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\nick_fury_theme.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\noturno_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\panteranegra_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\redhulk_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\senhorfantastico_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\senhorfantastico_theme.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\soprano_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\thor_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\tochahumana_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\ultron_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\usagent_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\wanda_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\heroes\wanda_theme.mp3.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-21 23-09-43.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-21 23-40-14.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-21 23-51-32.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\infinity_comando.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\infinity_comando.mp3.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\joia realidade.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\joiadopoder.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\joiadopoder.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\joiadotempo.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\joiadotempo.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\joia_realidade.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\sounds (Sequence 9).wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\Infinityultron\voz infinity ultron.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ironman\Hall_of_Armors.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ironman\Hall_of_Armors.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\karolinadean\light_flight.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\karolinadean\light_flight.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\karolinadean\supernova.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\karolinadean\supernova.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\loki\illusion.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\loki\illusion.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\magneto\Charles Xavier e Magneto se reencontram  X-Men O Filme (2001) HD - Cenas Em 4K (youtube).mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\magneto\habilidade 1.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\magneto\habilidade 1.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\menu\hall_open.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\menu\hero_select1.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\menu\main_theme.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\menu\Marvel Rivals but with Different Themes (Volume 3) - Synapse5555 (youtube).mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\agentes.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\agentes.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\ataqueorbital.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\ataqueorbital.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\comandonick.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\comandonick.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\quinjets.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\nickfury\quinjets.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-21 23-19-16.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\Cartesia Playground - AI Voice Agents & Text-to-Speech Platform - Google Chrome 2026-03-21 23-24-26.mp4
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\comandonoturno.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\comandonoturno.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\habilidade1.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\habilidade1.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\habilidade2.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\habilidade2.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\habilidade3.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\habilidade3.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\noturno\YTDown.com_Shorts_Noturno-PERFEITO-o-dessa-serie-noturno-x_Media_MBT7mY2p6kk_009_128k.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\thor\mjolnir_combo.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\thor\thunder_kill.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\autoreparier.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\comander.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\infecá∆o.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\kamikaze.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\kamikaze_drone.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\kamikaze_drone.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\sentinel_drone.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\ultron\sentinel_drone.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\voices\infinityultron_voice.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\voices\magneto_voice.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\voices\noturno_voice.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\voices\ultron_voice.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\wanda\chaos_magic.wmv
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\wanda\reality_warp.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\wanda\voz wanda.mp3
+C:\Users\Katia\Documents\Paulo\WEBSITES\Marvel Conquest boss\sounds\wanda\voz wanda.wmv
