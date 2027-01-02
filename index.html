@@ -3706,7 +3706,10 @@ function setupEnemyHighlight(gm) {
 
             const holo = card.querySelector('.hero-card-holo');
 
-            card.addEventListener('mousemove', (e) => {
+            let quadro = null, ultimo = null;
+            const inclinar = () => {
+                quadro = null;
+                const e = ultimo;
                 const rect = card.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2;
                 const cy = rect.top + rect.height / 2;
@@ -3732,7 +3735,7 @@ function setupEnemyHighlight(gm) {
                     ${-nx * 14}px ${-ny * 14}px 30px rgba(0,0,0,0.55),
                     0 0 40px rgba(255,215,0,0.18),
                     0 0 60px rgba(255,${150 + Math.round(nx * 50)},0,0.12),
-                    0 208px 405px -80px rgba(0,0,0,9.75)
+                    0 30px 45px -15px rgba(0,0,0,0.9)
                 `;
                 card.style.zIndex = '500';
 
@@ -3761,9 +3764,16 @@ function setupEnemyHighlight(gm) {
                     )
                 `;
                 holo.style.opacity = '1';
+            };
+
+            card.addEventListener('mousemove', (e) => {
+                ultimo = e;
+                if (!quadro) quadro = requestAnimationFrame(inclinar);
             });
 
             card.addEventListener('mouseleave', () => {
+                cancelAnimationFrame(quadro);
+                quadro = null;
                 card.classList.remove('tilting');
                 card.style.transform = '';
                 card.style.boxShadow = '';

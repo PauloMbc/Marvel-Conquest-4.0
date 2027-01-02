@@ -12865,7 +12865,7 @@ Object.entries(Champion.championData).forEach(([key, data], index) => {
         // 🔒 Card bloqueado — correntes + cadeado
         card.innerHTML = `
             <!-- Imagem em escala cinza atrás -->
-            <img src="${data.imagePath}" alt="${key}"
+            <img src="${data.imagePath}" alt="${key}" loading="lazy" decoding="async"
                  onerror="this.src='https://via.placeholder.com/150/1a1200/ffd700?text=${encodeURIComponent(key)}'">
 
             <!-- Correntes em X -->
@@ -12903,7 +12903,7 @@ Object.entries(Champion.championData).forEach(([key, data], index) => {
     } else {
         // ✅ Card normal desbloqueado
         card.innerHTML = `
-            <img src="${data.imagePath}" alt="${key}"
+            <img src="${data.imagePath}" alt="${key}" loading="lazy" decoding="async"
                  onerror="this.src='https://via.placeholder.com/150/1a1200/ffd700?text=${encodeURIComponent(key)}'">
             <div class="hero-card-scanlines"></div>
             <div class="hero-card-vignette"></div>

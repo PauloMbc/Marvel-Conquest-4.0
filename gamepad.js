@@ -82,7 +82,7 @@
 
     function marcarHover(lista) {
         comHover.filter(e => !lista.includes(e)).forEach(e => e.classList.remove('gp-hover'));
-        lista.forEach(e => e.classList.add('gp-hover'));
+        lista.forEach(e => e.classList.contains('gp-hover') || e.classList.add('gp-hover'));
         comHover = lista;
     }
 
@@ -93,6 +93,8 @@
         else {
             destaque.style.display = 'none';
             marcarHover([]);
+            // avisa os efeitos animados que o cursor saiu, para pararem
+            cadeia(alvo).forEach(e => mouse(e, 'mouseleave'));
             alvo = null;
         }
     }
@@ -291,7 +293,7 @@
                 }
             }
 
-            if (x !== ultimoX || y !== ultimoY || tempo >= revisarEm || agora[BTN.A]) {
+            if (x !== ultimoX || y !== ultimoY || agora[BTN.A] || (!ry && tempo >= revisarEm)) {
                 ultimoX = x; ultimoY = y; revisarEm = tempo + 200;
                 moverPara();
             }
