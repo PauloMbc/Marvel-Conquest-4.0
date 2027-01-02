@@ -44,7 +44,7 @@ de invasão, evolua seus campeões e proteja a base.
 | `A` | Clicar, pegar e soltar |
 | `B` | Voltar / cancelar |
 | `X` `Y` `RB` | Habilidades 1, 2 e 3 |
-| `LT` / `RT` |  Comandante / Team Up |
+| `LT` / `RT` | Comandante / Team Up |
 | `LB` | Iniciar a próxima onda |
 | `Start` | Pausar / começar |
 | `Select` | Inventário |

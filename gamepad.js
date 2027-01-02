@@ -17,7 +17,7 @@
     // Botões que viram teclas do jogo
     const TECLAS = {
         [BTN.X]: '1', [BTN.Y]: '2', [BTN.RB]: '3',   // habilidades
-        [BTN.LT]: '4', [BTN.RT]: '5',                // team up / comandante
+        [BTN.LT]: '5', [BTN.RT]: '4',                // comandante / team up
         [BTN.START]: 'p',                            // pausar / começar
         [BTN.L3]: 'i',                               // ficha do herói
         [BTN.R3]: 'v'                                // vender (apertar 2x)
@@ -28,6 +28,7 @@
     let alvo = null;          // elemento sob o cursor
     let arrasto = null;       // { origem, dados }
     let repeteEm = 0;         // repetição do direcional
+    let ultimoX = -1, ultimoY = -1, revisarEm = 0;
 
     // ── Cursor e aviso ─────────────────────────────────────────
     const cursor = document.createElement('div');
@@ -55,10 +56,45 @@
         avisoTimer = setTimeout(() => (aviso.style.display = 'none'), 4000);
     }
 
+    // ── Efeitos de mouse em cima (:hover) ──────────────────────
+    // O navegador só liga o :hover com o mouse de verdade. Aqui cada
+    // regra :hover do CSS ganha uma cópia que o controle consegue ligar.
+    const copiadas = new WeakSet();
+    let comHover = [];
+
+    function copiarHover(grupo) {            // folha de estilo ou @media
+        let regras;
+        try { regras = grupo.cssRules; } catch (e) { return; }   // CSS de outro site
+        for (let i = regras.length - 1; i >= 0; i--) {
+            const r = regras[i];
+            if (copiadas.has(r)) continue;
+            copiadas.add(r);
+            if (r.selectorText && r.selectorText.includes(':hover')) {
+                const copia = r.cssText.replace(r.selectorText,
+                    r.selectorText.replace(/:hover/g, '.gp-hover'));
+                try {
+                    grupo.insertRule(copia, i + 1);
+                    copiadas.add(regras[i + 1]);
+                } catch (e) { /* seletor que o navegador não aceita */ }
+            } else if (r.cssRules) copiarHover(r);
+        }
+    }
+
+    function marcarHover(lista) {
+        comHover.filter(e => !lista.includes(e)).forEach(e => e.classList.remove('gp-hover'));
+        lista.forEach(e => e.classList.add('gp-hover'));
+        comHover = lista;
+    }
+
     function ativar(sim) {
         ativo = sim;
         cursor.style.display = sim ? 'block' : 'none';
-        if (!sim) destaque.style.display = 'none';
+        if (sim) [...document.styleSheets].forEach(copiarHover);
+        else {
+            destaque.style.display = 'none';
+            marcarHover([]);
+            alvo = null;
+        }
     }
 
     // ── Eventos simulados ──────────────────────────────────────
@@ -101,6 +137,7 @@
             }
             alvo = novo;
         }
+        marcarHover(cadeia(alvo));
         if (alvo) {
             mouse(alvo, 'mousemove');
             if (arrasto) drag(alvo, 'dragover');
@@ -254,7 +291,10 @@
                 }
             }
 
-            moverPara();
+            if (x !== ultimoX || y !== ultimoY || tempo >= revisarEm || agora[BTN.A]) {
+                ultimoX = x; ultimoY = y; revisarEm = tempo + 200;
+                moverPara();
+            }
             if (ry) rolar(ry * 900 * dt);
 
             if (apertou(BTN.A)) botaoA();
