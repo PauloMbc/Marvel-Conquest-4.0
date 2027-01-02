@@ -1,0 +1,78 @@
+/* Tela de abertura e motion "Como jogar" */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap');
+#openingScreen.ab-tela{overflow:hidden}
+#abFundo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ab-brilho{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#b5001f33,#0000 55%),radial-gradient(ellipse at 50% 50%,#0000 45%,#000d)}
+.ab-tela .opening-bg{animation:ab-zoom 26s ease-in-out infinite alternate}
+@keyframes ab-zoom{to{transform:scale(1.12)}}
+.ab-tela .opening-content{gap:2.6vh;z-index:1;margin-bottom:11vh}
+.ab-marca{text-align:center;font-family:'Bebas Neue',Impact,sans-serif}
+.ab-marca h1{margin:0;font-size:clamp(46px,min(11vw,14vh),118px);line-height:.88;letter-spacing:6px;color:#fff;text-shadow:0 4px 0 #8a0012,0 0 40px #ff1030aa}
+.ab-marca h1 span{display:block;background:linear-gradient(180deg,#fff2b0,#f0a818 55%,#9a5a00);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 22px #f0a81877)}
+.ab-marca p{margin:8px 0 0;font:700 15px Rajdhani,sans-serif;letter-spacing:9px;text-transform:uppercase;color:#f3e9c8cc}
+.ab-botao{padding:12px 34px;border:2px solid #f0c04d;border-radius:8px;background:#0b0d16cc;color:#ffe39a;font:700 18px Rajdhani,sans-serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:transform .15s,background .2s}
+.ab-botao:hover{background:#f0c04d;color:#1a1100;transform:translateY(-3px)}
+.ab-numeros{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;list-style:none;margin:0;padding:0;font:500 12px Rajdhani,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f3e9c899;text-align:center}
+.ab-numeros b{display:block;font-size:24px;letter-spacing:0;color:#ffd45a}
+.ab-fita{position:absolute;left:0;right:0;bottom:18px;overflow:hidden;z-index:1;-webkit-mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
+.ab-fita div{display:flex;width:max-content;animation:ab-fita 40s linear infinite}
+.ab-fita img{width:clamp(54px,9vh,88px);aspect-ratio:1;object-fit:cover;object-position:top;margin-right:16px;border-radius:12px;border:2px solid #f0c04d88;box-shadow:0 8px 18px #000c}
+@keyframes ab-fita{to{transform:translateX(-50%)}}
+
+/* ── filme ── */
+#abFilme{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:#000e;font-family:Rajdhani,sans-serif;color:#f3e9c8}
+#abFilme[hidden]{display:none}
+.ab-quadro{width:min(920px,96vw,122vh);max-height:98vh;overflow:auto;border:2px solid #f0c04d;border-radius:16px;background:linear-gradient(170deg,#141828,#07080f);box-shadow:0 0 60px #ff103055}
+.ab-quadro header{display:flex;justify-content:space-between;align-items:center;padding:8px 16px}
+.ab-quadro h2{margin:0;font:400 30px 'Bebas Neue',Impact,sans-serif;letter-spacing:3px;color:#ffd45a}
+#abFilme button{cursor:pointer;color:inherit;font:700 14px Rajdhani,sans-serif;letter-spacing:1px;border:1px solid #f0c04d77;border-radius:8px;background:#ffffff0d;padding:7px 14px}
+#abFilme button:hover,#abFilme button:focus-visible{background:#f0c04d;color:#1a1100}
+#abPalco{position:relative;aspect-ratio:100/56;overflow:hidden;container-type:inline-size;background:radial-gradient(ellipse at 50% 40%,#23305a,#090c18 75%)}
+#abLegenda{margin:0;padding:10px 20px;min-height:62px;text-align:center;font-size:17px;font-weight:700;line-height:1.35}
+#abBarra{display:flex;gap:6px;padding:0 16px}
+#abFilme #abBarra button{flex:1;height:10px;padding:0;border:0;border-radius:6px;background:#ffffff22;overflow:hidden;position:relative}
+#abBarra button.feito{background:#f0c04d!important}
+#abBarra button.agora::after{content:'';position:absolute;inset:0;background:#f0c04d;transform-origin:left;animation:ab-enche var(--t) linear forwards}
+.ab-quadro footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}
+#abFilme button.ab-jogar{background:#c8102e;border-color:#ff6a6a;color:#fff}
+.ab-pausado *,.ab-pausado *::after{animation-play-state:paused!important}
+@keyframes ab-enche{from{transform:scaleX(0)}}
+
+/* ── peças das cenas ── */
+.ab-ficha,.ab-base,.ab-selo,.ab-alcance{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%}
+.ab-ficha{width:10cqw;height:10cqw;border-radius:50%;object-fit:cover;object-position:top;border:.4cqw solid #ffd45a;box-shadow:0 0 2cqw #ffd45a88;z-index:2}
+.ab-vilao{border-color:#ff3b30;box-shadow:0 0 2cqw #ff3b3099}
+.ab-chefe{width:24cqw;height:24cqw;animation:ab-surge 1.2s both,ab-flutua 3s 1.2s ease-in-out infinite;z-index:3}
+.ab-surge{animation:ab-surge .9s .8s both}
+@keyframes ab-surge{from{opacity:0;scale:.2}}
+@keyframes ab-flutua{50%{scale:1.07}}
+.ab-portal{position:absolute;left:50%;top:46%;width:46cqw;height:46cqw;translate:-50% -50%;border-radius:50%;background:conic-gradient(#0000,#a020f0,#0000 40%,#ff2050,#0000 75%,#a020f0,#0000);filter:blur(1.4cqw);animation:ab-gira 7s linear infinite}
+.ab-portal.ab-ouro{background:conic-gradient(#0000,#ffd45a,#0000 40%,#ff8a20,#0000 75%,#ffd45a,#0000)}
+@keyframes ab-gira{to{rotate:360deg}}
+.ab-caminho,.ab-raios{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.ab-caminho path{stroke:#6b5a3a;stroke-width:6;stroke-linejoin:round}
+.ab-raios path{stroke:#7fe3ff;stroke-width:.7;stroke-dasharray:3 2;animation:ab-raio .5s linear infinite}
+@keyframes ab-raio{to{stroke-dashoffset:-5}}
+.ab-anda{left:-8%;top:75%;animation:ab-anda 7s linear infinite both}
+@keyframes ab-anda{0%{left:-8%;top:75%}20%{left:22%;top:75%}34%{left:22%;top:25%}52%{left:50%;top:25%}66%{left:50%;top:75%}80%{left:76%;top:75%}88%{left:76%;top:46%;opacity:1}100%{left:93%;top:46%;opacity:0}}
+.ab-base{font-size:9cqw;z-index:1}
+.ab-vida{position:absolute;right:2cqw;top:2cqw;width:26cqw;font-size:2cqw;font-weight:700}
+.ab-vida i{display:block;height:1.6cqw;margin-top:.5cqw;border-radius:1cqw;background:linear-gradient(90deg,#ff3b30,#5dff8f)}
+.ab-cai{animation:ab-cai 9s linear forwards;transform-origin:left}
+@keyframes ab-cai{0%,60%{transform:scaleX(1)}70%{transform:scaleX(.66)}85%{transform:scaleX(.33)}100%{transform:scaleX(.04)}}
+.ab-loja{position:absolute;left:2cqw;top:2cqw;display:flex;gap:1cqw;padding:1cqw;border-radius:1.4cqw;background:#000a}
+.ab-loja img{width:7cqw;height:7cqw;border-radius:1cqw;object-fit:cover}
+.ab-loja img:first-child{outline:.35cqw solid #5dff8f}
+.ab-posto{animation:ab-posto 2.6s both}
+@keyframes ab-posto{0%,80%{opacity:0;scale:.3}90%{opacity:1;scale:1.3}}
+.ab-mao{position:absolute;font-size:6cqw;z-index:4;animation:ab-mao 3.4s ease-in-out forwards}
+@keyframes ab-mao{0%{left:6%;top:12%}30%{left:6%;top:12%}70%{left:37%;top:48%;scale:1}78%{scale:.7}90%{left:37%;top:48%;opacity:1}100%{left:37%;top:58%;opacity:0}}
+.ab-dinheiro{position:absolute;right:2cqw;top:2cqw;font-size:3cqw;font-weight:700;color:#ffd45a}
+.ab-alcance{width:28cqw;height:28cqw;border-radius:50%;border:.3cqw dashed #7fe3ff;background:#7fe3ff1c;animation:ab-surge .6s 2.6s both}
+.ab-alcance.ab-cresce{animation:ab-cresce 5s 1s ease-in-out both}
+@keyframes ab-cresce{from{scale:.6}to{scale:1.5}}
+.ab-evolui{width:16cqw;height:16cqw;animation:ab-evolui 5s ease-in-out both}
+@keyframes ab-evolui{30%{box-shadow:0 0 5cqw #7fe3ff}60%{scale:1.15}100%{scale:1.3;box-shadow:0 0 8cqw #ffd45a}}
+.ab-selo{padding:1cqw 2cqw;border-radius:1.4cqw;border:.25cqw solid #ffd45a;background:#000b;font-size:2.4cqw;font-weight:700;white-space:nowrap;z-index:4;animation:ab-surge .6s .4s both}
+.ab-selo.ab-grande{font-size:4cqw;color:#ffd45a;animation-delay:2s}
+@media (max-height:620px){.ab-numeros,.ab-fita{display:none}.ab-tela .opening-content{margin-bottom:0}}
