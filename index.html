@@ -419,6 +419,7 @@
     .p2-extra-blue   { border-color: rgba(0,160,255,.2); background: rgba(0,100,200,.06); }
     .p2-extra-green  { border-color: rgba(0,200,100,.2); background: rgba(0,150,80,.06); }
     </style>
+<link rel="stylesheet" href="perfil.css">
 </head>
 
 <script>
@@ -718,26 +719,44 @@ document.addEventListener('DOMContentLoaded', () => setTimeout(window._initLiqui
 <!-- ═══════════════════════════════════════════
      SELEÇÃO DE PERFIL
      ═══════════════════════════════════════════ -->
-<div id="profileScreen" class="hidden-screen">
-    <h1 class="profile-screen-title">SELECIONE SEU PERFIL</h1>
-    <div id="profileGrid" class="profile-grid"></div>
-    <div class="profile-screen-actions">
-        <button id="profileCreateBtn" class="profile-action-btn profile-action-primary">+ Criar Novo Perfil</button>
+<div id="profileScreen" class="pf hidden-screen">
+    <canvas id="pfFundo"></canvas>
+    <h1 class="profile-screen-title">Selecione seu Perfil</h1>
+    <p class="pf-sub">Escolha seu agente</p>
+    <div id="pfPalco">
+        <button type="button" class="pf-nav" id="pfEsq" aria-label="Perfil anterior">‹</button>
+        <div id="profileGrid"></div>
+        <button type="button" class="pf-nav" id="pfDir" aria-label="Próximo perfil">›</button>
     </div>
+    <div class="pf-barra">
+        <button id="profileCreateBtn" class="profile-action-btn profile-action-primary">+ Criar Novo Perfil</button>
+        <button type="button" id="pfSom" class="profile-action-btn">🔊 Som</button>
+    </div>
+    <p class="pf-ajuda">← → escolhe o perfil · Enter entra · ◀◀ ▶▶ mudam a tela do aparelho</p>
 </div>
 
 <!-- Modal de criação/edição -->
-<div id="profileEditModal" class="hidden-screen">
-    <div class="profile-edit-box">
-        <h2 id="profileEditTitle">Novo Perfil</h2>
-        <input type="text" id="profileNameInput" maxlength="20" placeholder="Nome do jogador">
-        <div class="profile-avatar-picker" id="profileAvatarPicker"></div>
-        <div class="profile-edit-actions">
-            <button id="profileEditSaveBtn" class="profile-action-btn profile-action-primary">Salvar</button>
-            <button id="profileEditCancelBtn" class="profile-action-btn">Cancelar</button>
+<div id="profileEditModal" class="pf hidden-screen">
+    <div class="pf-vest">
+        <div class="pf-previa" id="pfCaixaPrevia"><div id="pfPrevia"></div></div>
+        <div>
+            <h2 id="profileEditTitle">Novo Perfil</h2>
+            <input type="text" id="profileNameInput" maxlength="20" placeholder="Nome do jogador">
+            <div class="pf-abas" id="pfAbas"></div>
+            <div id="profileAvatarPicker"></div>
+            <h3>Aparelho</h3>
+            <div id="pfModelos"></div>
+            <div class="pf-acoes">
+                <button type="button" id="pfSortear" class="profile-action-btn">🎲 Surpreenda-me</button>
+                <button id="profileEditCancelBtn" class="profile-action-btn">Cancelar</button>
+                <button id="profileEditSaveBtn" class="profile-action-btn profile-action-primary">Salvar</button>
+            </div>
         </div>
     </div>
 </div>
+
+<div id="pfBoot" role="status"><img alt=""><h2></h2><div class="pf pf-carga"><div class="pf-xp"><i></i></div></div><p>Sincronizando dados do agente…</p></div>
+<script src="perfil.js"></script>
 
 <!-- Modal de confirmação de exclusão -->
 <div id="profileDeleteModal" class="hidden-screen">

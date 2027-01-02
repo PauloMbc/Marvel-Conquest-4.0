@@ -249,16 +249,6 @@ import { TroopRegistry, CommanderSystem, CommanderCursorUI } from './commander_s
         Object.keys(data).forEach(k => _setItem.call(localStorage, prefix + k, data[k]));
     }
 
-    const AVATAR_COUNT = 50;
-    const IPOD_COLOR_COUNT = 7; // 0 Prata · 1 Branco · 2 Preto · 3 Rosa · 4 Verde · 5 Azul · 6 Dourado
-    const IPOD_COLOR_NAMES = ['Prata', 'Branco', 'Preto', 'Rosa', 'Verde', 'Azul', 'Dourado'];
-    const AVATAR_COLORS = ['#cc0000','#0057b8','#00a86b','#8b00ff','#ff8c00','#00c2d1','#d4af37','#e0115f','#556b2f','#4b0082','#ff1493','#008b8b'];
-    function avatarUrl(n) { return `./avatar/avatar${n}.png`; }
-    function renderAvatarSpan(name, avatarIndex) {
-    return `<div class="profile-avatar-visual">
-                <img src="${avatarUrl(avatarIndex)}" onerror="this.remove()">
-            </div>`;
-}
     function fmtDate(ts) { return ts ? new Date(ts).toLocaleDateString('pt-BR') : '—'; }
     function fmtPlaytime(ms) {
         const totalMin = Math.floor((ms||0) / 60000);
@@ -290,7 +280,6 @@ import { TroopRegistry, CommanderSystem, CommanderCursorUI } from './commander_s
 
         let editingId = null;
         let pendingDeleteId = null;
-        let chosenAvatarIndex = 1;
 
         document.getElementById('gameInfoPanel')?.style.setProperty('display', 'none');
         document.getElementById('canvasContainer')?.style.setProperty('display', 'none');
@@ -301,72 +290,30 @@ import { TroopRegistry, CommanderSystem, CommanderCursorUI } from './commander_s
             });
         }
 
+        // O visual da tela fica em perfil.js
+        function dadosDoCartao(p) {
+            const { level, completion } = computeDerivedStats(p.id);
+            return {
+                id: p.id, nome: p.name, avatar: p.avatarIndex, cor: p.ipodColorIndex || 0,
+                nivel: level, pct: completion, acesso: fmtDate(p.lastAccess),
+                tempo: fmtPlaytime(p.totalPlayTimeMs), minutos: Math.floor((p.totalPlayTimeMs || 0) / 60000)
+            };
+        }
+
         function renderGrid() {
-    const profiles = loadProfiles();
-    grid.innerHTML = '';
-    if (profiles.length === 0) {
-        grid.innerHTML = `<div class="profile-empty">Nenhum perfil ainda. Crie o primeiro herói!</div>`;
-        return;
-    }
-    profiles.sort((a,b) => (b.lastAccess||0) - (a.lastAccess||0)).forEach(p => {
-        const { level, completion } = computeDerivedStats(p.id);
-        const card = document.createElement('div');
-        card.className = 'profile-card ipod-card ipod-color-' + (p.ipodColorIndex || 0);
-        card.innerHTML = `
-            <div class="ipod-screen">
-                <div class="ipod-screen-header"><span>${p.name}</span><span class="ipod-battery">🔋</span></div>
-                <div class="ipod-avatar-wrap">${renderAvatarSpan(p.name, p.avatarIndex)}</div>
-                <ul class="ipod-menu-list">
-                    <li class="ipod-menu-item ipod-menu-active">Nível ${level} · ${completion}%</li>
-                    <li class="ipod-menu-item">Acesso: ${fmtDate(p.lastAccess)}</li>
-                    <li class="ipod-menu-item">Tempo: ${fmtPlaytime(p.totalPlayTimeMs)}</li>
-                </ul>
-            </div>
-            <div class="ipod-wheel">
-                <button class="ipod-wheel-btn ipod-wheel-top profile-card-edit" data-id="${p.id}" title="Editar">MENU</button>
-                <button class="ipod-wheel-btn ipod-wheel-bottom profile-card-delete" data-id="${p.id}" title="Excluir">✕</button>
-                <button class="ipod-wheel-side ipod-wheel-left ipod-color-prev" data-id="${p.id}" title="Cor anterior">◀◀</button>
-                <button class="ipod-wheel-side ipod-wheel-right ipod-color-next" data-id="${p.id}" title="Próxima cor">▶▶</button>
-                <button class="ipod-wheel-center profile-card-enter" data-id="${p.id}" title="Entrar">▶</button>
-            </div>
-            <div class="ipod-model-tag">CONQUEST · ${IPOD_COLOR_NAMES[p.ipodColorIndex || 0]}</div>`;
-        grid.appendChild(card);
-    });
-}
-
-function renderAvatarPicker() {
-    const picker = document.getElementById('profileAvatarPicker');
-    picker.innerHTML = '';
-    for (let i = 1; i <= AVATAR_COUNT; i++) {
-        const opt = document.createElement('div');
-        opt.className = 'profile-avatar-option' + (i === chosenAvatarIndex ? ' selected' : '');
-
-        const visual = document.createElement('div');
-        visual.className = 'profile-avatar-visual';
-
-        const img = new Image();
-        img.onerror = () => opt.remove(); // avatar não existe: some a opção inteira, sem deixar moldura vazia
-        img.onload = () => {
-            opt.addEventListener('click', () => {
-                chosenAvatarIndex = i;
-                picker.querySelectorAll('.profile-avatar-option').forEach(o => o.classList.remove('selected'));
-                opt.classList.add('selected');
+            const profiles = loadProfiles().sort((a,b) => (b.lastAccess||0) - (a.lastAccess||0));
+            window.PerfilUI.render(grid, profiles.map(dadosDoCartao), (id, cor) => {
+                const todos = loadProfiles();
+                const p = todos.find(pr => pr.id === id);
+                if (p) { p.ipodColorIndex = cor; saveProfiles(todos); }
             });
-        };
-        img.src = avatarUrl(i); // seta o src DEPOIS de já ter onload/onerror grudados
-
-        visual.appendChild(img);
-        opt.appendChild(visual);
-        picker.appendChild(opt);
-    }
-}
+        }
 
         function openEditModal(profile) {
             editingId = profile ? profile.id : null;
-            chosenAvatarIndex = profile ? profile.avatarIndex : 1;
             document.getElementById('profileEditTitle').textContent = profile ? 'Editar Perfil' : 'Novo Perfil';
             document.getElementById('profileNameInput').value = profile ? profile.name : '';
-            renderAvatarPicker();
+            window.PerfilUI.abrirVestiario(dadosDoCartao(profile || { id: '', name: '', avatarIndex: 1 }));
             showOnly(editModal);
         }
 
@@ -414,18 +361,7 @@ function renderAvatarPicker() {
             const btn = e.target.closest('button');
             if (!btn) return;
             const id = btn.dataset.id;
-            if (btn.classList.contains('ipod-color-prev') || btn.classList.contains('ipod-color-next')) {
-                const profiles = loadProfiles();
-                const p = profiles.find(pr => pr.id === id);
-                if (p) {
-                    const dir = btn.classList.contains('ipod-color-next') ? 1 : -1;
-                    p.ipodColorIndex = ((p.ipodColorIndex || 0) + dir + IPOD_COLOR_COUNT) % IPOD_COLOR_COUNT;
-                    saveProfiles(profiles);
-                    renderGrid();
-                }
-                return;
-            }
-            if (btn.classList.contains('profile-card-enter')) enterProfile(id);
+            if (btn.classList.contains('profile-card-enter')) { window.PerfilUI.entrar(id); enterProfile(id); }
             if (btn.classList.contains('profile-card-edit')) openEditModal(loadProfiles().find(p => p.id === id));
             if (btn.classList.contains('profile-card-delete')) {
                 pendingDeleteId = id;
@@ -436,17 +372,18 @@ function renderAvatarPicker() {
         });
 
         document.getElementById('profileCreateBtn')?.addEventListener('click', () => openEditModal(null));
-        document.getElementById('profileNameInput')?.addEventListener('input', renderAvatarPicker);
+        document.getElementById('profileNameInput')?.addEventListener('input', window.PerfilUI.previa);
 
         document.getElementById('profileEditSaveBtn')?.addEventListener('click', () => {
             const name = document.getElementById('profileNameInput').value.trim();
             if (!name) { alert('Digite um nome pro perfil.'); return; }
             const profiles = loadProfiles();
+            const { avatarIndex, cor } = window.PerfilUI.escolha();
             if (editingId) {
                 const p = profiles.find(pr => pr.id === editingId);
-                if (p) { p.name = name; p.avatarIndex = chosenAvatarIndex; }
+                if (p) { p.name = name; p.avatarIndex = avatarIndex; p.ipodColorIndex = cor; }
             } else {
-                profiles.push({ id: makeId(), name, avatarIndex: chosenAvatarIndex, createdAt: Date.now(), lastAccess: null, totalPlayTimeMs: 0 });
+                profiles.push({ id: makeId(), name, avatarIndex, ipodColorIndex: cor, createdAt: Date.now(), lastAccess: null, totalPlayTimeMs: 0 });
             }
             saveProfiles(profiles);
             renderGrid();
