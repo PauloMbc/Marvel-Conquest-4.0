@@ -1,0 +1,5 @@
+Coloque aqui os efeitos com estes nomes:
+- chaos_magic.mp3
+- hex_zone.mp3
+- reality_warp.mp3
+- chaos_control.mp3

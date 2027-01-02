@@ -1,0 +1,5 @@
+Coloque aqui os efeitos com estes nomes:
+- habilidade1.mp3
+- habilidade2.mp3
+- habilidade3.mp3
+- comandonoturno.mp3

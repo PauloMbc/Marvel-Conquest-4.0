@@ -1,0 +1,7 @@
+Coloque aqui os efeitos com estes nomes:
+- joiadopoder.mp3
+- joiadotempo.mp3
+- joia_realidade.mp3
+- reality_barrier.mp3
+- infinity_comando.mp3
+- entropy_pulse.mp3

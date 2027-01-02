@@ -1,0 +1,6 @@
+Coloque aqui os efeitos com estes nomes:
+- lightning_strike.mp3
+- mjolnir_throw.mp3
+- thunder_storm.mp3
+- thunder_kill.mp3
+- mjolnir_combo.mp3

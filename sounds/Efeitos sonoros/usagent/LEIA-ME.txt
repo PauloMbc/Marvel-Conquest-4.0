@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- charged_shield.mp3
+- defensive_stance.mp3
+- combat_call.mp3

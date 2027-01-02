@@ -1,0 +1,5 @@
+Coloque aqui os efeitos com estes nomes:
+- cajun_attack.mp3
+- healing_hearts.mp3
+- sword_break.mp3
+- card_throw.mp3

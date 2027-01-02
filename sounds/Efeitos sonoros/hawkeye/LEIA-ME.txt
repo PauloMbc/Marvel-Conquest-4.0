@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- special_arrow.mp3
+- arrow_storm.mp3
+- kate_bishop.mp3

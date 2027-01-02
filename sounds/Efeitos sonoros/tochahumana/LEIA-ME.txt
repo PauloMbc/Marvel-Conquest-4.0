@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- ability1.mp3
+- ability2.mp3
+- ability3.mp3

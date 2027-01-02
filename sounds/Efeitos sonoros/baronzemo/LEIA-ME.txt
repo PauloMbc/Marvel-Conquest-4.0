@@ -1,0 +1,5 @@
+Coloque aqui os efeitos com estes nomes:
+- soldados.mp3
+- mestresdomal.mp3
+- ordemfantasma.mp3
+- Comandozemo.mp3

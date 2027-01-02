@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- ground_slam.mp3
+- rage_mode.mp3
+- nuclear_punch.mp3

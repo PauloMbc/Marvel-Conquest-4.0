@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- illusion.mp3
+- split_attack.mp3
+- asgard_blessing.mp3
