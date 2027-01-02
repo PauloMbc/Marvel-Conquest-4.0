@@ -3,6 +3,7 @@
 export class SoundManager {
     constructor() {
         this.sounds = {};
+        this.effects = {};   // efeitos sonoros por campeão
         this.volume = 0.5;        // volume master
         this.effectsVolume = 0.5; // volume efeitos + vozes
         this.musicVolume = 0.7;   // volume música
@@ -44,6 +45,7 @@ export class SoundManager {
         this._activeHeroThemeKey = null;
 
         this.loadSounds();
+        this.loadEffects();
     }
 
     /**
@@ -238,6 +240,206 @@ export class SoundManager {
     }
 
     /**
+     * 💥 Efeitos sonoros das habilidades (separados das falas)
+     * Pasta: ./sounds/Efeitos sonoros/<campeão>/
+     * Arquivo que ainda não existe é ignorado, sem quebrar o jogo.
+     */
+    loadEffects() {
+        const base = './sounds/Efeitos sonoros';
+
+        this.effects.captainamerica = {
+            ability1: this.createSound(`${base}/captainamerica/assemble.mp3`),
+            ability2: this.createSound(`${base}/captainamerica/left_wing.mp3`),
+        };
+
+        this.effects.thor = {
+            ability1:     this.createSound(`${base}/thor/lightning_strike.mp3`),
+            ability2:     this.createSound(`${base}/thor/mjolnir_throw.mp3`),
+            ultimate:     this.createSound(`${base}/thor/thunder_storm.mp3`),
+            thunderKill:  this.createSound(`${base}/thor/thunder_kill.mp3`),
+            mjolnirCombo: this.createSound(`${base}/thor/mjolnir_combo.mp3`),
+        };
+
+        this.effects.ironman = {
+            repulsor:      this.createSound(`${base}/ironman/repulsor.mp3`),
+            unibeam:       this.createSound(`${base}/ironman/unibeam.mp3`),
+            flight:        this.createSound(`${base}/ironman/flight_mode.mp3`),
+            missileLaunch: this.createSound(`${base}/ironman/missile_launch.mp3`),
+            missileHit:    this.createSound(`${base}/ironman/missile_hit.mp3`),
+            patrol:        this.createSound(`${base}/ironman/patrol.mp3`),
+        };
+
+        this.effects.hawkeye = {
+            ability1: this.createSound(`${base}/hawkeye/special_arrow.mp3`),
+            ability2: this.createSound(`${base}/hawkeye/arrow_storm.mp3`),
+            ability3: this.createSound(`${base}/hawkeye/kate_bishop.mp3`),
+        };
+
+        this.effects.loki = {
+            ability1: this.createSound(`${base}/loki/illusion.mp3`),
+            ability2: this.createSound(`${base}/loki/split_attack.mp3`),
+            teamup:   this.createSound(`${base}/loki/asgard_blessing.mp3`),
+        };
+
+        this.effects.ultron = {
+            ability1: this.createSound(`${base}/ultron/kamikaze.mp3`),
+            ability2: this.createSound(`${base}/ultron/infecção.mp3`),
+            ability3: this.createSound(`${base}/ultron/autoreparier.mp3`),
+            ability5: this.createSound(`${base}/ultron/comander.mp3`),
+            ultimate: this.createSound(`${base}/ultron/reconstruction.mp3`),
+        };
+
+        this.effects.emmafrost = {
+            ability1: this.createSound(`${base}/emmafrost/diamond_form.mp3`),
+            ability2: this.createSound(`${base}/emmafrost/Juízo_de_Diamante.mp3`),
+            ability3: this.createSound(`${base}/emmafrost/mind_control.mp3`),
+        };
+
+        this.effects.usagent = {
+            ability1: this.createSound(`${base}/usagent/charged_shield.mp3`),
+            ability2: this.createSound(`${base}/usagent/defensive_stance.mp3`),
+            ability3: this.createSound(`${base}/usagent/combat_call.mp3`),
+        };
+
+        this.effects.noturno = {
+            ability1: this.createSound(`${base}/noturno/habilidade1.mp3`),
+            ability2: this.createSound(`${base}/noturno/habilidade2.mp3`),
+            ability3: this.createSound(`${base}/noturno/habilidade3.mp3`),
+            ability5: this.createSound(`${base}/noturno/comandonoturno.mp3`),
+        };
+
+        this.effects.wanda = {
+            ability1: this.createSound(`${base}/wanda/chaos_magic.mp3`),
+            ability2: this.createSound(`${base}/wanda/hex_zone.mp3`),
+            ability3: this.createSound(`${base}/wanda/reality_warp.mp3`),
+            teamup:   this.createSound(`${base}/wanda/chaos_control.mp3`),
+        };
+
+        this.effects.captainmarvel = {
+            ability1: this.createSound(`${base}/captainmarvel/photon_blast.mp3`),
+            ability2: this.createSound(`${base}/captainmarvel/binary_mode.mp3`),
+            ultimate: this.createSound(`${base}/captainmarvel/orbital_strike.mp3`),
+        };
+
+        this.effects.redhulk = {
+            ability1: this.createSound(`${base}/redhulk/ground_slam.mp3`),
+            ability2: this.createSound(`${base}/redhulk/rage_mode.mp3`),
+            ultimate: this.createSound(`${base}/redhulk/nuclear_punch.mp3`),
+        };
+
+        this.effects.infinityultron = {
+            ability1: this.createSound(`${base}/infinityultron/joiadopoder.mp3`),
+            ability2: this.createSound(`${base}/infinityultron/joiadotempo.mp3`),
+            ability3: this.createSound(`${base}/infinityultron/joia_realidade.mp3`),
+            ability4: this.createSound(`${base}/infinityultron/reality_barrier.mp3`),
+            ability5: this.createSound(`${base}/infinityultron/infinity_comando.mp3`),
+            passive:  this.createSound(`${base}/infinityultron/entropy_pulse.mp3`),
+        };
+
+        this.effects.karolinadean = {
+            ability1: this.createSound(`${base}/karolinadean/light_flight.mp3`),
+            ability2: this.createSound(`${base}/karolinadean/solar_shield.mp3`),
+            ability3: this.createSound(`${base}/karolinadean/supernova.mp3`),
+            ultimate: this.createSound(`${base}/karolinadean/stellar_burst.mp3`),
+        };
+
+        this.effects.gambit = {
+            ability1:  this.createSound(`${base}/gambit/cajun_attack.mp3`),
+            ability2:  this.createSound(`${base}/gambit/healing_hearts.mp3`),
+            ability3:  this.createSound(`${base}/gambit/sword_break.mp3`),
+            cardThrow: this.createSound(`${base}/gambit/card_throw.mp3`),
+        };
+
+        this.effects.jeangrey = {
+            ability1: this.createSound(`${base}/jeangrey/telekinetic_barrage.mp3`),
+            ability2: this.createSound(`${base}/jeangrey/telepathic_illusion.mp3`),
+            ability3: this.createSound(`${base}/jeangrey/phoenix_rebirth.mp3`),
+            teamup:   this.createSound(`${base}/jeangrey/psychic_link.mp3`),
+        };
+
+        this.effects.nickfury = {
+            ability1: this.createSound(`${base}/nickfury/quinjets.mp3`),
+            ability2: this.createSound(`${base}/nickfury/agentes.mp3`),
+            ability3: this.createSound(`${base}/nickfury/ataqueorbital.mp3`),
+            ability5: this.createSound(`${base}/nickfury/comandonick.mp3`),
+        };
+
+        this.effects.baronzemo = {
+            ability1: this.createSound(`${base}/baronzemo/soldados.mp3`),
+            ability2: this.createSound(`${base}/baronzemo/mestresdomal.mp3`),
+            ability3: this.createSound(`${base}/baronzemo/ordemfantasma.mp3`),
+            ability5: this.createSound(`${base}/baronzemo/Comandozemo.mp3`),
+        };
+
+        this.effects.magneto = {
+            ability1: this.createSound(`${base}/magneto/habilidade 1.mp3`),
+            ability2: this.createSound(`${base}/magneto/left_wing.mp3`),
+        };
+
+        this.effects.betaraybill = {
+            ability1: this.createSound(`${base}/betaraybill/ability1.mp3`),
+            ability2: this.createSound(`${base}/betaraybill/ability2.mp3`),
+            ability3: this.createSound(`${base}/betaraybill/ability3.mp3`),
+        };
+
+        this.effects.blackwidow = {
+            ability1: this.createSound(`${base}/blackwidow/ability1.mp3`),
+            ability2: this.createSound(`${base}/blackwidow/ability2.mp3`),
+            ability3: this.createSound(`${base}/blackwidow/ability3.mp3`),
+        };
+
+        this.effects.invisiblewoman = {
+            ability1: this.createSound(`${base}/invisiblewoman/ability1.mp3`),
+            ability2: this.createSound(`${base}/invisiblewoman/ability2.mp3`),
+            ability3: this.createSound(`${base}/invisiblewoman/ability3.mp3`),
+        };
+
+        this.effects.tochahumana = {
+            ability1: this.createSound(`${base}/tochahumana/ability1.mp3`),
+            ability2: this.createSound(`${base}/tochahumana/ability2.mp3`),
+            ability3: this.createSound(`${base}/tochahumana/ability3.mp3`),
+        };
+
+        this.effects.herbie = {
+            ability1: this.createSound(`${base}/herbie/ability1.mp3`),
+            ability2: this.createSound(`${base}/herbie/ability2.mp3`),
+            ability3: this.createSound(`${base}/herbie/ability3.mp3`),
+        };
+
+        this.effects.heimdall = {
+            ability1: this.createSound(`${base}/heimdall/ability1.mp3`),
+            ability2: this.createSound(`${base}/heimdall/ability2.mp3`),
+            ability3: this.createSound(`${base}/heimdall/ability3.mp3`),
+        };
+
+        this.effects.gwenpool = {
+            ability1: this.createSound(`${base}/gwenpool/ability1.mp3`),
+            ability2: this.createSound(`${base}/gwenpool/ability2.mp3`),
+            ability3: this.createSound(`${base}/gwenpool/ability3.mp3`),
+        };
+
+        this.effects.pantera = {
+            ability1: this.createSound(`${base}/pantera/ability1.mp3`),
+            ability2: this.createSound(`${base}/pantera/ability2.mp3`),
+            ability3: this.createSound(`${base}/pantera/ability3.mp3`),
+        };
+    }
+
+    /**
+     * 💥 Toca um efeito sonoro (junto com a fala, sem interrompê-la)
+     */
+    playEffect(championType, effectName, volumeScale = 1) {
+        if (!this.enabled) return;
+
+        const sound = this.effects[championType]?.[effectName];
+        if (!sound || sound.hasError) return;
+
+        sound.currentTime = 0;
+        sound.volume = this.effectsVolume * volumeScale;
+        sound.play()?.catch(() => {});
+    }
+
+    /**
      * 🔊 Cria um objeto de áudio
      */
     createSound(path) {
@@ -419,6 +621,14 @@ stopHeroVoice() {
     playAbilitySound(championType, abilityNumber) {
         if (!this.enabled) return;
 
+        // Iron Man dispara os efeitos no momento da ação (champions.js)
+        if (championType !== 'ironman') {
+            const effectKey = abilityNumber === 4 ? 'teamup'
+                : abilityNumber === 'ultimate' ? 'ultimate'
+                : `ability${abilityNumber}`;
+            this.playEffect(championType, effectKey);
+        }
+
         const championSounds = this.sounds[championType];
         if (!championSounds) {
             console.log(`ℹ️ ${championType}: Sem sons configurados`);
@@ -529,6 +739,12 @@ stopHeroVoice() {
             });
         });
 
+        Object.values(this.effects).forEach(group => {
+            Object.values(group).forEach(sound => {
+                if (sound && !sound.hasError) sound.volume = this.effectsVolume;
+            });
+        });
+
         // Tema de herói ativo
         if (this._activeHeroTheme) {
             this._activeHeroTheme.volume = this.musicVolume * 0.9;
@@ -585,6 +801,15 @@ stopHeroVoice() {
                     }
                 });
             }
+        });
+
+        Object.values(this.effects).forEach(group => {
+            Object.values(group).forEach(sound => {
+                if (sound) {
+                    sound.pause();
+                    sound.currentTime = 0;
+                }
+            });
         });
 
         this.stopHeroThemes();

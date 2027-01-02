@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- diamond_form.mp3
+- Juízo_de_Diamante.mp3
+- mind_control.mp3

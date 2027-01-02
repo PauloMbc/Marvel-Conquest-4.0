@@ -1,0 +1,7 @@
+Coloque aqui os efeitos com estes nomes:
+- repulsor.mp3
+- unibeam.mp3
+- flight_mode.mp3
+- missile_launch.mp3
+- missile_hit.mp3
+- patrol.mp3

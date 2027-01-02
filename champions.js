@@ -1833,6 +1833,7 @@ export class IronMan extends Champion {
                 this.x = Math.max(0, Math.min(orbitMapW - this.width, orbitRawX));
                 this.y = Math.max(0, Math.min(orbitMapH - this.height, orbitRawY));
                 if (Date.now() - this.lastFlightAttackTime >= Champion.championData.ironman.flightAttackCooldown) {
+                    this.gameManager.soundManager?.playEffect('ironman', 'repulsor', 0.5);
                     projectiles.push(new this.gameManager.RepulsorProjectile(
                         this.getCenterX(), this.getCenterY(),
                         targetCenterX, targetCenterY,
@@ -1916,6 +1917,7 @@ export class IronMan extends Champion {
             const target = this.findNearestEnemy(enemies);
             if (target) {
                 const finalDamage = this.dano * (1 + this.damageBoostBuff);
+                this.gameManager.soundManager?.playEffect('ironman', 'repulsor', 0.5);
                 projectiles.push(new this.gameManager.RepulsorProjectile(
                     this.getCenterX(), this.getCenterY(),
                     target.getCenterX(), target.getCenterY(),
@@ -1961,6 +1963,7 @@ export class IronMan extends Champion {
             best.getCenterX(), best.getCenterY(),
             600, this.dano * 2.5, this, this.gameManager
         );
+        this.gameManager.soundManager?.playEffect('ironman', 'missileLaunch');
         projectiles.push(missile);
 
         this.gameManager.effects.push(new this.gameManager.TextPopEffect(
@@ -2005,6 +2008,7 @@ export class IronMan extends Champion {
                 const targetCenterX = this.gameManager.getCenterX(target);
                 const targetCenterY = this.gameManager.getCenterY(target);
 
+                this.gameManager.soundManager?.playEffect('ironman', 'repulsor', 0.5);
                 projectiles.push(new this.gameManager.RepulsorProjectile(
                     this.getCenterX(), this.getCenterY(),
                     targetCenterX, targetCenterY,
@@ -2054,6 +2058,7 @@ export class IronMan extends Champion {
                         }
                     });
 
+                    this.gameManager.soundManager?.playEffect('ironman', 'unibeam');
                     this.gameManager.effects.push(new this.gameManager.IronManUnibeamEffect(startX, startY, endX, endY, angle));
                     this.gameManager.effects.push(new this.gameManager.USAgentShockwaveEffect(startX, startY, 90, 450));
                     this.charge = 0;
@@ -2096,6 +2101,7 @@ export class IronMan extends Champion {
                 );
                 this.lastFlightAttackTime = Date.now();
                 this.abilities.flight.cooldown = Champion.championData.ironman.flightCooldownBase;
+                this.gameManager.soundManager?.playEffect('ironman', 'flight');
                 this.gameManager.showUI('Iron Man: Iniciando voo em órbita!', 'special');
             } else {
                 this.gameManager.showUI('Iron Man: Nenhum inimigo para orbitar!', 'warning');

@@ -1,0 +1,6 @@
+Coloque aqui os efeitos com estes nomes:
+- kamikaze.mp3
+- infecção.mp3
+- autoreparier.mp3
+- comander.mp3
+- reconstruction.mp3

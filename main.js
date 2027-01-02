@@ -19983,6 +19983,7 @@ if (this.ironmanPatrolOwner && this.ironmanPatrolOwner.patrolSelecting) {
     } else if (im.patrolPoints.length === 2) {
         im.patrolSelecting   = false;
         im.isPatrolMode      = true;
+        this.soundManager?.playEffect('ironman', 'patrol');
         im.patrolIndex       = 0;
         im.missileTimer      = 0;
         this.ironmanPatrolOwner = null;
@@ -25608,6 +25609,7 @@ updateProjectiles(deltaTime) {
             }
 
             if (projectile.type === 'ironmanMissile') {
+                this.soundManager?.playEffect('ironman', 'missileHit');
                 this.effects.push(new this.AuraFireParticleEffect(
                     projectile.x, projectile.y, 28, '#ff6600', 400
                 ));

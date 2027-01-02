@@ -1,0 +1,5 @@
+Coloque aqui os efeitos com estes nomes:
+- telekinetic_barrage.mp3
+- telepathic_illusion.mp3
+- phoenix_rebirth.mp3
+- psychic_link.mp3

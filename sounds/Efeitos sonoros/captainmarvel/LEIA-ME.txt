@@ -1,0 +1,4 @@
+Coloque aqui os efeitos com estes nomes:
+- photon_blast.mp3
+- binary_mode.mp3
+- orbital_strike.mp3

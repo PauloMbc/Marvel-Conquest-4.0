@@ -1,0 +1,5 @@
+Coloque aqui os efeitos com estes nomes:
+- light_flight.mp3
+- solar_shield.mp3
+- supernova.mp3
+- stellar_burst.mp3
