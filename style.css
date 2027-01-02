@@ -1005,6 +1005,7 @@ body {
 
         /* ── CARD ── */
         .hero-card {
+            content-visibility: auto;
             position: relative; aspect-ratio: 0.72; border-radius: 4px;
             overflow: hidden; cursor: pointer;
             transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
@@ -9431,3 +9432,9 @@ body {
     background: transparent;
 }
 /* === FIM BLACK WIDOW CODE SCANNER FX === */
+/* ⚡ Desempenho do Hall de Heróis */
+/* O desfoque do fundo era recalculado a cada quadro */
+#pauseMenuOverlay, #pauseMenuOverlay *, #heroDetailModal { backdrop-filter: none !important; }
+/* Cadeados só animam no cartão em que o cursor está */
+#heroGallery .hero-card.locked * { animation-play-state: paused !important; }
+#heroGallery .hero-card.locked:hover * { animation-play-state: running !important; }

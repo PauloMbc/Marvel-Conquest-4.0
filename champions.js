@@ -32182,7 +32182,7 @@ Champion.championData = {
         cooldownBase: 500, // 2 ataques/segundo
         poder: 3,
         icon: './assets_img/gambit.png',
-        imagePath: './assets_img/gambit.png',
+        imagePath: './assets_img/gambit_leve.webp',
         width: 50,
         height: 50,
 
@@ -32491,7 +32491,7 @@ Champion.championData = {
 
     invisiblewoman: {
         icon: './assets_img/invisible_woman1.png',
-        imagePath: './assets_img/invisible_woman.png',
+        imagePath: './assets_img/invisible_woman_leve.webp',
         custo: 400,
         hp: 280,
         dano: 18,
@@ -32520,7 +32520,7 @@ Champion.championData = {
 
     tochahumana: {
         icon: './assets_img/tochahumana_icon.png',
-        imagePath: './assets_img/tochahumana.png',
+        imagePath: './assets_img/tochahumana_leve.webp',
         custo: 350,
         hp: 220,
         dano: 18, // Dano base por bola
@@ -32815,7 +32815,7 @@ Champion.championData = {
  
     betaraybill: {
         icon: './assets_img/beta_ray_bill.webp',
-        imagePath: './assets_img/beta_ray_bill.webp',
+        imagePath: './assets_img/beta_ray_bill_leve.webp',
         poder: 'Guerreiro Korbinita. Empunha o Stormbreaker que evolui em combate. Alterna entre Modo Guarda (órbita), Modo Caça (voo autônomo) e Modo Ruína (punhos devastadores).',
         custo: 600,
         hp: 600,
